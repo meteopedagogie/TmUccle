@@ -1,4 +1,12 @@
 mois,modele,echeance,jours,biais,erreur
+2026-12,deterministes,0,26,-0.24,0.27
+2026-12,deterministes,1,26,-0.27,0.57
+2026-12,deterministes,2,26,-0.35,0.73
+2026-12,deterministes,3,26,-0.42,0.77
+2026-12,deterministes,4,26,-0.6,0.82
+2026-12,deterministes,5,26,-1.02,1.22
+2026-12,deterministes,6,26,-1.39,1.49
+2026-12,deterministes,7,26,-1.97,2.06
 2026-12,ecmwf_aifs025_ensemble_mean,0,26,-0.05,0.22
 2026-12,ecmwf_aifs025_ensemble_mean,1,26,-0.18,0.44
 2026-12,ecmwf_aifs025_ensemble_mean,2,26,-0.33,0.62
@@ -31,6 +39,14 @@ mois,modele,echeance,jours,biais,erreur
 2026-12,ecmwf_ifs025_ensemble_mean,5,26,-1.35,1.53
 2026-12,ecmwf_ifs025_ensemble_mean,6,26,-1.75,1.83
 2026-12,ecmwf_ifs025_ensemble_mean,7,26,-2.32,2.59
+2026-12,ensembles,0,26,-0.13,0.26
+2026-12,ensembles,1,26,-0.29,0.52
+2026-12,ensembles,2,26,-0.39,0.67
+2026-12,ensembles,3,26,-0.47,0.79
+2026-12,ensembles,4,26,-0.7,0.97
+2026-12,ensembles,5,26,-1.1,1.32
+2026-12,ensembles,6,26,-1.55,1.65
+2026-12,ensembles,7,26,-2.06,2.27
 2026-12,icon_global,0,26,-0.12,0.37
 2026-12,icon_global,1,26,-0.36,0.64
 2026-12,icon_global,2,26,-0.32,0.78

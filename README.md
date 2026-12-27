@@ -40,12 +40,8 @@ Dernier relevé pris en compte : **27 décembre 2026 à 20 h**, heure belge (7,4
 | 4 janvier | 1,3 | 0,3 | – | 2,5 | 0,8 | **1,2** |
 | 5 janvier | 0,7 | 1,5 | – | 3,3 | 1,6 | **1,8** |
 | 6 janvier | 3,4 | 4,6 | – | 5,2 | 3,1 | **4,1** |
-| 7 janvier | 10,6 | 6,2 | – | 6,1 | 4,4 | **6,8** |
-| 8 janvier | 11,3 | 8,7 | – | 6,0 | 4,8 | **7,7** |
-| 9 janvier | 7,8 | 5,7 | – | 5,8 | 4,8 | **6,0** |
-| 10 janvier | 5,1 | 4,8 | – | 5,7 | 4,3 | **5,0** |
 
-La journée en cours mélange les heures déjà observées et les heures prévues. Valeur retenue : moyenne des trois modèles jusqu'à 5 jours, des cinq à 6 et 7 jours, puis des quatre versions européennes jusqu'à 14 jours.
+La journée en cours mélange les heures déjà observées et les heures prévues. Valeur retenue : moyenne des trois modèles jusqu'à 5 jours, des cinq à 6 et 7 jours, puis des quatre versions européennes jusqu'à 10 jours.
 
 ## Quel modèle est le meilleur ? Décembre 2026
 
@@ -61,6 +57,23 @@ Erreur moyenne sur la température moyenne quotidienne, prévisions brutes, 26 j
 | 6 jours avant | **1,27 °C** | 2,00 °C | 2,00 °C | 1,59 °C | 1,83 °C | 1,51 °C |
 | 7 jours avant | **1,80 °C** | 2,64 °C | – | 1,96 °C | 2,59 °C | 2,14 °C |
 
+## Déterministes ou ensembles ?
+
+Les mêmes modèles européens (IFS et AIFS) sous deux formes : une prévision unique, ou la moyenne de 51 scénarios.
+
+| | Déterministes européens | Ensembles européens |
+|---|---|---|
+| **Projection pour décembre 2026** | 7,17 °C | 7,13 °C |
+| Erreur 1 jour avant | 0,57 °C | **0,52 °C** |
+| Erreur 2 jours avant | 0,73 °C | **0,67 °C** |
+| Erreur 3 jours avant | **0,77 °C** | 0,79 °C |
+| Erreur 4 jours avant | **0,82 °C** | 0,97 °C |
+| Erreur 5 jours avant | **1,22 °C** | 1,32 °C |
+| Erreur 6 jours avant | **1,49 °C** | 1,65 °C |
+| Erreur 7 jours avant | **2,06 °C** | 2,27 °C |
+
+De 8 à 10 jours, la comparaison repose sur les prévisions archivées ici depuis le 27 décembre 2026 : premiers résultats à partir du 5 janvier 2027.
+
 ## Mois terminés
 
 | Mois | Moyenne | Normale | Écart |
@@ -70,8 +83,8 @@ Erreur moyenne sur la température moyenne quotidienne, prévisions brutes, 26 j
 ## Méthode
 
 - **Moyenne du jour :** les 24 moyennes horaires de l'IRM, de 0 h à 24 h en temps universel (1 h à 1 h en heure belge d'hiver, 2 h à 2 h en été). Ce calcul est comparé chaque jour à la valeur publiée ; au-delà de 0,1 °C d'écart, la valeur de l'IRM est retenue et l'écart signalé.
-- **Prévisions :** moyenne des 24 températures horaires de chaque modèle, jusqu'à 14 jours (7 pour ICON Global). Les ensembles sont la moyenne de 51 scénarios. La moitié du biais des 30 derniers jours est corrigée, jusqu'à 5 jours d'échéance.
-- **Fourchette :** erreurs passées des prévisions, mesurées d'avril à décembre 2026, puis variabilité naturelle d'Uccle au-delà de 14 jours. Elle est indicative.
+- **Prévisions :** moyenne des 24 températures horaires de chaque modèle, jusqu'à 10 jours (7 pour ICON Global). Les ensembles sont la moyenne de 51 scénarios. La moitié du biais des 30 derniers jours est corrigée, jusqu'à 5 jours d'échéance.
+- **Fourchette :** erreurs passées des prévisions, mesurées d'avril à décembre 2026, puis variabilité naturelle d'Uccle au-delà de 10 jours. Elle est indicative.
 
 ## Fichiers
 
