@@ -20,7 +20,8 @@ Dernier relevé pris en compte : **27 décembre 2026 à 22 h**, heure belge (8,1
 |---|---|
 | Écart à la normale depuis le 1er janvier (au 26 décembre) | **+1,54 °C** |
 | Température moyenne depuis le 1er janvier | 12,60 °C |
-| **Projection pour l'année 2026** | **12,53 °C** (± 0,01) |
+| **Anomalie annuelle finale (projection)** | **+1,57 °C** |
+| **Température moyenne de l'année 2026 (projection)** | **12,53 °C** (± 0,01) |
 
 ![Année 2026 à Uccle](images/uccle_annee_2026.png)
 
