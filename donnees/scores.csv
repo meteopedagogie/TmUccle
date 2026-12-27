@@ -1,4 +1,12 @@
 mois,modele,echeance,jours,biais,erreur
+2026-12,ecmwf_aifs025_ensemble_mean,0,26,-0.05,0.22
+2026-12,ecmwf_aifs025_ensemble_mean,1,26,-0.18,0.44
+2026-12,ecmwf_aifs025_ensemble_mean,2,26,-0.33,0.62
+2026-12,ecmwf_aifs025_ensemble_mean,3,26,-0.37,0.72
+2026-12,ecmwf_aifs025_ensemble_mean,4,26,-0.54,0.82
+2026-12,ecmwf_aifs025_ensemble_mean,5,26,-0.86,1.2
+2026-12,ecmwf_aifs025_ensemble_mean,6,26,-1.35,1.59
+2026-12,ecmwf_aifs025_ensemble_mean,7,26,-1.8,1.96
 2026-12,ecmwf_aifs025_single,0,26,-0.1,0.22
 2026-12,ecmwf_aifs025_single,1,26,-0.12,0.55
 2026-12,ecmwf_aifs025_single,2,26,-0.19,0.73
@@ -15,6 +23,14 @@ mois,modele,echeance,jours,biais,erreur
 2026-12,ecmwf_ifs,5,26,-1.32,1.57
 2026-12,ecmwf_ifs,6,26,-1.76,2.0
 2026-12,ecmwf_ifs,7,26,-2.48,2.64
+2026-12,ecmwf_ifs025_ensemble_mean,0,26,-0.21,0.31
+2026-12,ecmwf_ifs025_ensemble_mean,1,26,-0.41,0.67
+2026-12,ecmwf_ifs025_ensemble_mean,2,26,-0.44,0.9
+2026-12,ecmwf_ifs025_ensemble_mean,3,26,-0.56,0.99
+2026-12,ecmwf_ifs025_ensemble_mean,4,26,-0.85,1.15
+2026-12,ecmwf_ifs025_ensemble_mean,5,26,-1.35,1.53
+2026-12,ecmwf_ifs025_ensemble_mean,6,26,-1.75,1.83
+2026-12,ecmwf_ifs025_ensemble_mean,7,26,-2.32,2.59
 2026-12,icon_global,0,26,-0.12,0.37
 2026-12,icon_global,1,26,-0.36,0.64
 2026-12,icon_global,2,26,-0.32,0.78
@@ -28,4 +44,5 @@ mois,modele,echeance,jours,biais,erreur
 2026-12,moyenne,3,26,-0.36,0.72
 2026-12,moyenne,4,26,-0.56,0.87
 2026-12,moyenne,5,26,-0.98,1.26
-2026-12,moyenne,6,26,-1.4,1.53
+2026-12,moyenne,6,26,-1.46,1.51
+2026-12,moyenne,7,26,-2.01,2.14
