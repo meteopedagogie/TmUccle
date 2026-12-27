@@ -1,0 +1,33 @@
+name: Suivi horaire Uccle
+
+on:
+  schedule:
+    - cron: "25 * * * *"   # chaque heure, a la minute 25
+  workflow_dispatch:       # bouton "Run workflow" : refait tout, image comprise
+
+permissions:
+  contents: write
+
+concurrency: suivi
+
+jobs:
+  mise-a-jour:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Mettre a jour
+        run: python uccle.py ${{ github.event_name == 'workflow_dispatch' && '--tout' || '' }}
+      - name: Enregistrer
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md donnees images
+          git diff --cached --quiet || (git commit -qm "Mise a jour Uccle" && git push)
