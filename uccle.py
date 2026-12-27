@@ -371,7 +371,12 @@ def bilan_annee(V, R, annee, aujourdhui):
     mois = {}
     for d in J:
         mois.setdefault(d.month, []).append(V[d] - normale(d))
-    B = {"annee": annee, "jours": J, "courbe": courbe, "mois": {m: (moyenne(e), len(e) == calendar.monthrange(annee, m)[1]) for m, e in mois.items()},
+    # mois terminé : moyenne du mois moins la normale officielle ; mois en cours : jours observés seulement
+    par_mois = {}
+    for m, e in mois.items():
+        fini = len(e) == calendar.monthrange(annee, m)[1]
+        par_mois[m] = (moyenne([V[d] for d in J if d.month == m]) - NORMALES[m - 1] if fini else moyenne(e), fini)
+    B = {"annee": annee, "jours": J, "courbe": courbe, "mois": par_mois,
          "moyenne": moyenne([V[d] for d in J]) if J else None, "complet": bool(J) and J[-1] == fin and len(J) == fin.timetuple().tm_yday, "projection": None}
     n = fin.timetuple().tm_yday
     if not B["complet"] and R and aujourdhui.year == annee and aujourdhui.month == 12:
@@ -386,6 +391,7 @@ def bilan_annee(V, R, annee, aujourdhui):
                         t += ecart_annuel(R["ens"].get(d, normale(d)), d)
                         suite.append((d, t / k))
                 B["projection"] = {"centre": centre, "marge": marge, "suite": suite}
+                par_mois[12] = (R["centre"] - NORMALES[11], False)   # décembre projeté, comme l'année
     return B
 
 
@@ -523,6 +529,9 @@ def image_annee(B, reperes):
         haut.bar(milieux[m - 1], e, width=21, color=rouge if e > 0 else bleu, alpha=1 if fini else .45, zorder=2)
         haut.annotate(nb(e, 1, True), (milieux[m - 1], e), xytext=(0, 5 if e >= 0 else -5), textcoords="offset points", ha="center",
                       va="bottom" if e >= 0 else "top", fontsize=16, fontweight="bold", color=noir)
+        if not fini:   # de l'autre côté de la ligne, où il n'y a pas de barre
+            haut.annotate("projection" if P else "à ce jour", (milieux[m - 1], 0), xytext=(0, -6 if e >= 0 else 6), textcoords="offset points",
+                          ha="center", va="top" if e >= 0 else "bottom", fontsize=13, color=gris)
     if annuelle is not None:
         xa = n + 38
         haut.bar(xa, annuelle, width=32, color=rouge if annuelle > 0 else bleu, alpha=.45 if P else 1, zorder=2, clip_on=False)
@@ -533,8 +542,8 @@ def image_annee(B, reperes):
         haut.annotate(f"année {an}", (xa, 0), xycoords=bas_axe, xytext=(0, -7), textcoords="offset points", ha="center", va="top",
                       fontsize=15, fontweight="bold", color=noir, annotation_clip=False)
         if P:
-            haut.annotate("(projection)", (xa, 0), xycoords=bas_axe, xytext=(0, -26), textcoords="offset points", ha="center", va="top",
-                          fontsize=13, color=gris, annotation_clip=False)
+            haut.annotate("projection", (xa, 0), xytext=(0, -6 if annuelle >= 0 else 6), textcoords="offset points", ha="center",
+                          va="top" if annuelle >= 0 else "bottom", fontsize=13, color=gris, annotation_clip=False)
     haut.set_yticks([])
     haut.set_xticks(milieux)
     haut.set_xticklabels("janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc.".split())
