@@ -1,18 +1,28 @@
 # Température moyenne à Uccle : décembre 2026
 
-Dernier relevé pris en compte : **27 décembre 2026 à 20 h**, heure belge (7,4 °C en moyenne sur l'heure écoulée).
+Dernier relevé pris en compte : **27 décembre 2026 à 21 h**, heure belge (7,8 °C en moyenne sur l'heure écoulée).
 
 | | Température moyenne |
 |---|---|
 | Mois jusqu'au 26 décembre (observé) | 7,09 °C |
-| Journée du 27 décembre, provisoire (19 h sur 24) | 6,5 °C |
+| Journée du 27 décembre, provisoire (20 h sur 24) | 6,6 °C |
 | **Projection pour décembre 2026** | **7,2 °C** |
 | Fourchette (8 chances sur 10, indicative) | 7,0 à 7,3 °C |
 | Normale 1991-2020 | 4,3 °C |
 
 ![Température moyenne à Uccle](images/uccle.png)
 
-*Image refaite une fois par jour ; chiffres actualisés chaque heure.*
+*Images refaites une fois par jour ; chiffres actualisés chaque heure.*
+
+## Année 2026
+
+| | |
+|---|---|
+| Écart à la normale depuis le 1er janvier (au 26 décembre) | **+1,54 °C** |
+| Température moyenne depuis le 1er janvier | 12,60 °C |
+| **Projection pour l'année 2026** | **12,53 °C** (± 0,01) |
+
+![Année 2026 à Uccle](images/uccle_annee_2026.png)
 
 ## Projection du mois par modèle
 
@@ -21,7 +31,7 @@ Dernier relevé pris en compte : **27 décembre 2026 à 20 h**, heure belge (7,4
 | Européen IA (AIFS) | 7,22 °C |
 | Européen classique (IFS) | 7,12 °C |
 | ICON Global | 7,13 °C |
-| Ensemble IA (AIFS) | 7,16 °C |
+| Ensemble IA (AIFS) | 7,18 °C |
 | Ensemble classique (IFS) | 7,10 °C |
 | **Projection retenue** | **7,16 °C** |
 
@@ -29,17 +39,17 @@ Dernier relevé pris en compte : **27 décembre 2026 à 20 h**, heure belge (7,4
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu |
 |---|---|---|---|---|---|---|
-| 27 décembre | 6,9 | 6,8 | 6,7 | 6,8 | 6,7 | **6,8** |
+| 27 décembre | 6,9 | 6,8 | 6,8 | 6,8 | 6,7 | **6,8** |
 | 28 décembre | 9,7 | 9,1 | 8,8 | 9,4 | 8,9 | **9,2** |
 | 29 décembre | 8,6 | 7,5 | 7,0 | 8,0 | 7,7 | **7,7** |
-| 30 décembre | 8,9 | 8,2 | 8,4 | 8,4 | 7,8 | **8,5** |
-| 31 décembre | 5,2 | 4,7 | 5,7 | 5,0 | 4,6 | **5,2** |
+| 30 décembre | 8,9 | 8,2 | 8,4 | 8,7 | 7,8 | **8,5** |
+| 31 décembre | 5,2 | 4,7 | 5,7 | 5,2 | 4,6 | **5,2** |
 | 1er janvier | 4,6 | 3,2 | 4,1 | 4,5 | 3,5 | **3,9** |
-| 2 janvier | 3,5 | 0,8 | 7,0 | 5,0 | 2,9 | **3,8** |
-| 3 janvier | 2,5 | 0,9 | 5,1 | 3,5 | 1,4 | **2,7** |
-| 4 janvier | 1,3 | 0,3 | – | 2,5 | 0,8 | **1,2** |
-| 5 janvier | 0,7 | 1,5 | – | 3,3 | 1,6 | **1,8** |
-| 6 janvier | 3,4 | 4,6 | – | 5,2 | 3,1 | **4,1** |
+| 2 janvier | 3,5 | 0,8 | 7,0 | 3,8 | 2,9 | **3,6** |
+| 3 janvier | 2,5 | 0,9 | 5,1 | 2,3 | 1,4 | **2,4** |
+| 4 janvier | 1,3 | 0,3 | – | 1,6 | 0,8 | **1,0** |
+| 5 janvier | 0,7 | 1,5 | – | 2,0 | 1,6 | **1,5** |
+| 6 janvier | 3,4 | 4,6 | – | 3,8 | 3,1 | **3,7** |
 
 La journée en cours mélange les heures déjà observées et les heures prévues. Valeur retenue : moyenne des trois modèles jusqu'à 5 jours, des cinq à 6 et 7 jours, puis des quatre versions européennes jusqu'à 10 jours.
 
@@ -63,7 +73,7 @@ Les mêmes modèles européens (IFS et AIFS) sous deux formes : une prévision u
 
 | | Déterministes européens | Ensembles européens |
 |---|---|---|
-| **Projection pour décembre 2026** | 7,17 °C | 7,13 °C |
+| **Projection pour décembre 2026** | 7,17 °C | 7,14 °C |
 | Erreur 1 jour avant | 0,57 °C | **0,52 °C** |
 | Erreur 2 jours avant | 0,73 °C | **0,67 °C** |
 | Erreur 3 jours avant | **0,77 °C** | 0,79 °C |
@@ -79,6 +89,11 @@ De 8 à 10 jours, la comparaison repose sur les prévisions archivées ici depui
 | Mois | Moyenne | Normale | Écart |
 |---|---|---|---|
 | novembre 2026 | 4,82 °C | 7,2 °C | −2,4 °C |
+| octobre 2026 | 12,25 °C | 11,3 °C | +0,9 °C |
+| septembre 2026 | 17,38 °C | 15,2 °C | +2,2 °C |
+| août 2026 | 20,24 °C | 18,4 °C | +1,8 °C |
+| juillet 2026 | 20,87 °C | 18,7 °C | +2,2 °C |
+| juin 2026 | 19,81 °C | 16,7 °C | +3,1 °C |
 
 ## Méthode
 
@@ -94,6 +109,7 @@ De 8 à 10 jours, la comparaison repose sur les prévisions archivées ici depui
 - `donnees/projections.csv` : projection du mois, jour après jour
 - `donnees/scores.csv` : erreurs des modèles, mois par mois
 - `donnees/mensuel.csv` : mois terminés
+- `images/uccle_annee_AAAA.png` : graphique de chaque année
 
 Sources : [IRM](https://opendata.meteo.be) (CC BY 4.0) ; CEPMMT et DWD via [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Police : Inter (licence OFL).
 
