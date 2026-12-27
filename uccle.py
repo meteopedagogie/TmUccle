@@ -46,6 +46,7 @@ def recette(k):
 
 # Normales mensuelles 1991-2020 (IRM)
 NORMALES = [3.7, 4.2, 7.1, 10.4, 13.9, 16.7, 18.7, 18.4, 15.2, 11.3, 7.2, 4.3]
+NORMALE_ANNEE = 11.0   # normale annuelle publiée ; la moyenne des normales mensuelles, arrondies au dixième, donne 10,96
 # Écart type des anomalies quotidiennes par mois, et leur persistance d'un jour à l'autre (Uccle, 2005-2026)
 SIGMA, PERSISTANCE = [3.91, 3.94, 3.43, 3.58, 3.46, 3.42, 3.16, 2.94, 2.77, 3.10, 3.16, 3.92], 0.81
 # Erreur type de la prévision retenue, de 0 à 10 jours, et lien entre les erreurs de deux jours successifs (test avril-décembre 2026)
@@ -201,6 +202,17 @@ def normale(d):
     return _interpole(NOEUDS, d)
 
 
+AJUSTEMENTS = {}
+
+
+def ecart_annuel(v, d):
+    """Écart du jour à la normale, calé pour que le total de l'année soit exactement « moyenne - 11,0 »."""
+    if d.year not in AJUSTEMENTS:
+        n = 366 if calendar.isleap(d.year) else 365
+        AJUSTEMENTS[d.year] = NORMALE_ANNEE - moyenne([normale(dt.date(d.year, 1, 1) + i * JOUR) for i in range(n)])
+    return v - normale(d) - AJUSTEMENTS[d.year]
+
+
 def heures_du_jour(H, d):
     """Les 24 moyennes horaires du jour d : de 1 h UTC à 0 h UTC le lendemain."""
     z = dt.datetime(d.year, d.month, d.day, tzinfo=UTC)
@@ -324,7 +336,7 @@ def bilan_annee(V, R, annee, aujourdhui):
     fin = dt.date(annee, 12, 31)
     courbe, s = [], 0.0
     for i, d in enumerate(J):
-        s += V[d] - normale(d)
+        s += ecart_annuel(V[d], d)
         courbe.append(s / (i + 1))
     mois = {}
     for d in J:
@@ -341,7 +353,7 @@ def bilan_annee(V, R, annee, aujourdhui):
                 for d in R["jours"]:
                     if d >= aujourdhui:
                         k += 1
-                        t += R["ens"].get(d, normale(d)) - normale(d)
+                        t += ecart_annuel(R["ens"].get(d, normale(d)), d)
                         suite.append((d, t / k))
                 B["projection"] = {"centre": centre, "marge": marge, "suite": suite}
     return B
@@ -499,7 +511,7 @@ def image_annee(B, reperes):
     haut.set_title("Écart de chaque mois à la normale (°C)", loc="left", fontsize=17, fontweight="bold", color=noir, pad=8)
     # écart depuis le 1er janvier
     bas.axhline(0, color="#999", lw=2, ls=(0, (5, 4)), zorder=1)
-    valeurs, etiquettes = [0.0], [(0.0, f"normale : {nb(moyenne([normale(dt.date(an, 1, 1) + i * JOUR) for i in range(n)]))} °C", 14, gris, "normal")]
+    valeurs, etiquettes = [0.0], [(0.0, f"normale : {nb(NORMALE_ANNEE)} °C", 14, gris, "normal")]
     teintes = ["#b5b5b5"] if len(reperes) == 1 else ["#d9a441", "#7fa3c7"]
     for rep, c in zip(reperes, teintes):
         pts = [(q(dt.date(an, d.month, d.day)), v) for d, v in zip(rep["jours"], rep["courbe"]) if (d.month, d.day) != (2, 29)]
