@@ -53,8 +53,9 @@ ERREUR = [0.4, 0.6, 0.7, 0.85, 1.1, 1.4, 1.65, 2.05, 2.6, 3.0, 3.4]
 LIENS = [0.7] * 7 + [0.75] * 3
 PART_BIAIS, ECHEANCE_BIAIS = 0.5, 5   # on corrige la moitié du biais, jusqu'à 5 jours
 TOLERANCE = 0.1                       # écart admis entre notre calcul et l'IRM
-RECORD, RECORD_TEXTE = 12.2, "record 12,2 (2020, 2022)"   # record annuel d'Uccle avant 2026 (IRM)
-ANNEE_REPERE = 2026                   # année la plus chaude, tracée en gris les années suivantes
+# Années les plus chaudes, tracées en fond : 2020 et 2022 pour 2026, puis 2026 seule
+REPERES = {2026: [2020, 2022]}
+REPERE_SUIVANT = [2026]
 MARGE_ANNEE = 0.1                     # projection annuelle : le 15 décembre, ou dès le 1er si elle est précise à ± 0,1 °C
 MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
 
@@ -130,11 +131,12 @@ def liste_publiee():
     return sortie
 
 
-def moyennes_quotidiennes(debut):
-    """Moyennes quotidiennes de la station automatique d'Uccle, pour compléter le début de l'année."""
+def moyennes_quotidiennes(debut, fin=None):
+    """Moyennes quotidiennes de la station automatique d'Uccle (début d'année manquant, années repères)."""
     r = telecharger(WFS, {"service": "WFS", "version": "2.0.0", "request": "GetFeature", "typenames": "aws:aws_1day",
                           "outputformat": "application/json",
-                          "CQL_FILTER": f"code=6447 AND timestamp>='{debut:%Y-%m-%d}T00:00:00Z'"})
+                          "CQL_FILTER": f"code=6447 AND timestamp>='{debut:%Y-%m-%d}T00:00:00Z'" +
+                          (f" AND timestamp<='{fin:%Y-%m-%d}T00:00:00Z'" if fin else "")})
     P = [f["properties"] for f in r.json()["features"]]
     return {dt.date.fromisoformat(p["timestamp"][:10]): p["temp_avg"] for p in P if p["temp_avg"] is not None}
 
@@ -429,7 +431,28 @@ def image(V, J, R, aujourdhui, maintenant):
     plt.close(fig)
 
 
-def image_annee(B, repere):
+def annees_reperes(V, annee, aujourdhui):
+    """Bilans des années repères ; leurs valeurs sont téléchargées une fois, puis gardées dans donnees/reperes.csv."""
+    R = {dt.date.fromisoformat(l["date"]): float(l["temperature"]) for l in lire_csv("donnees/reperes.csv")}
+    sortie, neuf = [], False
+    for a in REPERES.get(annee, REPERE_SUIVANT):
+        B = bilan_annee({**R, **V}, None, a, aujourdhui)
+        if not B["complet"]:
+            try:
+                R.update(moyennes_quotidiennes(dt.date(a, 1, 1), dt.date(a, 12, 31)))
+                neuf, B = True, bilan_annee({**R, **V}, None, a, aujourdhui)
+            except (requests.RequestException, ValueError, KeyError) as e:
+                print(f"Année {a} indisponible :", e)
+        if B["complet"]:
+            sortie.append(B)
+        else:
+            print(f"Année {a} incomplète : non tracée")
+    if neuf:
+        ecrire_csv("donnees/reperes.csv", ["date", "temperature"], [{"date": d.isoformat(), "temperature": x} for d, x in sorted(R.items())])
+    return sortie
+
+
+def image_annee(B, reperes):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -462,15 +485,12 @@ def image_annee(B, repere):
     # écart depuis le 1er janvier
     bas.axhline(0, color="#999", lw=2, ls=(0, (5, 4)), zorder=1)
     valeurs, etiquettes = [0.0], [(0.0, "normale", 14, gris, "normal")]
-    if repere and repere["annee"] != an:
-        bas.plot([q(d) for d in repere["jours"]], repere["courbe"], color="#b5b5b5", lw=2.6, zorder=2)
-        etiquettes.append((repere["courbe"][-1], f"{repere['annee']}", 14, "#8a8a8a", "bold"))
-        valeurs += repere["courbe"]
-    elif P or B["complet"]:
-        y = RECORD - moyenne([normale(dt.date(an, 1, 1) + i * JOUR) for i in range(n)])
-        bas.axhline(y, color="#555", lw=1.8, ls=(0, (2, 2)), zorder=1)
-        etiquettes.append((y, RECORD_TEXTE, 13, gris, "normal"))
-        valeurs.append(y)
+    teintes = ["#b5b5b5"] if len(reperes) == 1 else ["#d9a441", "#7fa3c7"]
+    for rep, c in zip(reperes, teintes):
+        pts = [(q(dt.date(an, d.month, d.day)), v) for d, v in zip(rep["jours"], rep["courbe"]) if (d.month, d.day) != (2, 29)]
+        bas.plot(*zip(*pts), color=c, lw=2.6, zorder=2)
+        etiquettes.append((rep["courbe"][-1], f"{rep['annee']} : {nb(rep['moyenne'])} °C", 15, c if len(reperes) > 1 else "#8a8a8a", "bold"))
+        valeurs += rep["courbe"]
     if C:
         X = [q(d) for d in B["jours"]]
         bas.plot(X, C, color=noir, lw=3.2, zorder=4)
@@ -627,7 +647,7 @@ def readme(V, J, R, H, scores, alertes, aujourdhui, B):
           "## Fichiers", "",
           "- `donnees/journalier.csv` : moyennes quotidiennes, calculées et publiées", "- `donnees/horaires_AAAA.csv` : relevés horaires",
           "- `donnees/previsions.csv` : prévisions archivées chaque jour", "- `donnees/projections.csv` : projection du mois, jour après jour",
-          "- `donnees/scores.csv` : erreurs des modèles, mois par mois", "- `donnees/mensuel.csv` : mois terminés", "- `images/uccle_annee_AAAA.png` : graphique de chaque année", "",
+          "- `donnees/scores.csv` : erreurs des modèles, mois par mois", "- `donnees/mensuel.csv` : mois terminés", "- `donnees/reperes.csv` : années les plus chaudes, pour comparaison", "- `images/uccle_annee_AAAA.png` : graphique de chaque année", "",
           "Sources : [IRM](https://opendata.meteo.be) (CC BY 4.0) ; CEPMMT et DWD via [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Police : Inter (licence OFL).", "",
           "Réalisation : @MeteoPedagogie"]
     with open("README.md", "w", encoding="utf-8") as f:
@@ -714,13 +734,11 @@ def principal(tout=False, maintenant=None):
                   "moyenne": round(R["centre"], 2), "bas": round(R["bas"], 2), "haut": round(R["haut"], 2)})
         ecrire_csv("donnees/projections.csv", champs, L)
         image(V, J, R, aujourdhui, maintenant)
-        repere = bilan_annee(V, None, ANNEE_REPERE, aujourdhui)
-        repere = repere if repere["complet"] else None
         if aujourdhui.month == 1 and aujourdhui.day <= 7:   # bilan de l'année qui vient de finir
             passe = bilan_annee(V, None, aujourdhui.year - 1, aujourdhui)
             if passe["jours"]:
-                image_annee(passe, repere)
-        image_annee(B, repere)
+                image_annee(passe, annees_reperes(V, passe["annee"], aujourdhui))
+        image_annee(B, annees_reperes(V, B["annee"], aujourdhui))
         etat["jour"] = cle
     readme(V, J, R, H, lire_csv("donnees/scores.csv"), alertes, aujourdhui, B)
     etat["succes"] = maintenant.isoformat(timespec="minutes")
