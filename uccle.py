@@ -160,6 +160,36 @@ def previsions():
     return sortie
 
 
+def previsions_en_memoire(maintenant):
+    """Prévisions renouvelées toutes les 3 heures ; les dernières reçues servent encore si le service refuse, jusqu'à 24 heures."""
+    chemin, C, age = "donnees/dernieres_previsions.json", None, None
+    if os.path.exists(chemin):
+        C = json.load(open(chemin, encoding="utf-8"))
+        age = (maintenant - dt.datetime.fromisoformat(C["recues"])) / HEURE
+        F = {m: {dt.datetime.fromisoformat(x["debut"]) + HEURE * i: v for i, v in enumerate(x["valeurs"]) if v is not None}
+             for m, x in C["modeles"].items()}
+        if 0 <= age < 2.8 and len(F) == len(TOUS):
+            return F
+    try:
+        N = previsions()
+    except (requests.RequestException, KeyError, ValueError) as e:
+        if C and 0 <= age < 24:
+            print(f"Prévisions refusées ({type(e).__name__}) : celles d'il y a {age:.0f} h sont réutilisées")
+            return F
+        raise
+    if C and age < 24:
+        for m in TOUS:   # un ensemble manquant est repris de la réception précédente
+            if m not in N and m in F:
+                N[m] = F[m]
+    modeles = {}
+    for m, T in N.items():
+        a, b = min(T), max(T)
+        modeles[m] = {"debut": a.isoformat(), "valeurs": [T.get(a + HEURE * i) for i in range(int((b - a) / HEURE) + 1)]}
+    with open(chemin, "w", encoding="utf-8") as f:
+        json.dump({"recues": maintenant.isoformat(timespec="minutes"), "modeles": modeles}, f)
+    return N
+
+
 def anciennes_previsions():
     """{modèle: {échéance: {jour: moyenne prévue}}} sur les 40 derniers jours."""
     noms = ["temperature_2m"] + [f"temperature_2m_previous_day{k}" for k in range(1, 8)]
@@ -737,11 +767,14 @@ def principal(tout=False, maintenant=None):
 
     # 3. Une fois par jour : scores des modèles, mois terminés
     if quotidien:
-        etat["biais"], neufs = calcul_scores(anciennes_previsions(), V)
-        faits = {r["mois"] for r in neufs}
-        ecrire_csv("donnees/scores.csv", ["mois", "modele", "echeance", "jours", "biais", "erreur"],
-                   sorted([r for r in lire_csv("donnees/scores.csv") if r["mois"] not in faits] + neufs,
-                          key=lambda r: (r["mois"], r["modele"], int(r["echeance"]))))
+        try:
+            etat["biais"], neufs = calcul_scores(anciennes_previsions(), V)
+            faits = {r["mois"] for r in neufs}
+            ecrire_csv("donnees/scores.csv", ["mois", "modele", "echeance", "jours", "biais", "erreur"],
+                       sorted([r for r in lire_csv("donnees/scores.csv") if r["mois"] not in faits] + neufs,
+                              key=lambda r: (r["mois"], r["modele"], int(r["echeance"]))))
+        except (requests.RequestException, KeyError, ValueError) as e:
+            print("Scores des modèles non actualisés aujourd'hui :", type(e).__name__)
         finis = {}
         for d in V:
             finis.setdefault((d.year, d.month), []).append(V[d])
@@ -751,7 +784,7 @@ def principal(tout=False, maintenant=None):
                     if (a, m) != (aujourdhui.year, aujourdhui.month) and len(v) == calendar.monthrange(a, m)[1]])
 
     # 4. Prévisions et projection
-    J = jours_prevus(H, previsions(), etat.get("biais", {}), aujourdhui)
+    J = jours_prevus(H, previsions_en_memoire(maintenant), etat.get("biais", {}), aujourdhui)
     R = projection(V, J, aujourdhui)
     B = bilan_annee(V, R, aujourdhui.year, aujourdhui)
     if R["trous"]:
