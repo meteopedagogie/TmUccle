@@ -470,6 +470,9 @@ def image_annee(B, reperes):
     haut, bas = fig.add_axes([.055, .56, .79, .245]), fig.add_axes([.055, .125, .79, .345])
     # barres mensuelles
     E = {m: e for m, (e, _) in B["mois"].items()}
+    annuelle = P["suite"][-1][1] if P else C[-1] if B["complet"] else None   # colonne « année » : en fin d'année seulement
+    if annuelle is not None:
+        E[13] = annuelle
     haut.axhline(0, color="#999", lw=1.5, zorder=3)
     bornes = (min([0, *E.values()]), max([0, *E.values()]))
     et = max(bornes[1] - bornes[0], 3)
@@ -478,6 +481,18 @@ def image_annee(B, reperes):
         haut.bar(milieux[m - 1], e, width=21, color=rouge if e > 0 else bleu, alpha=1 if fini else .45, zorder=2)
         haut.annotate(nb(e, 1, True), (milieux[m - 1], e), xytext=(0, 5 if e >= 0 else -5), textcoords="offset points", ha="center",
                       va="bottom" if e >= 0 else "top", fontsize=16, fontweight="bold", color=noir)
+    if annuelle is not None:
+        xa = n + 38
+        haut.bar(xa, annuelle, width=32, color=rouge if annuelle > 0 else bleu, alpha=.45 if P else 1, zorder=2, clip_on=False)
+        haut.plot([xa - 22, xa + 22], [0, 0], color="#999", lw=1.5, zorder=3, clip_on=False)
+        haut.annotate(nb(annuelle, 1, True), (xa, annuelle), xytext=(0, 5 if annuelle >= 0 else -5), textcoords="offset points", ha="center",
+                      va="bottom" if annuelle >= 0 else "top", fontsize=22, fontweight="bold", color=noir, annotation_clip=False)
+        bas_axe = haut.get_xaxis_transform()
+        haut.annotate(f"année {an}", (xa, 0), xycoords=bas_axe, xytext=(0, -7), textcoords="offset points", ha="center", va="top",
+                      fontsize=15, fontweight="bold", color=noir, annotation_clip=False)
+        if P:
+            haut.annotate("(projection)", (xa, 0), xycoords=bas_axe, xytext=(0, -26), textcoords="offset points", ha="center", va="top",
+                          fontsize=13, color=gris, annotation_clip=False)
     haut.set_yticks([])
     haut.set_xticks(milieux)
     haut.set_xticklabels("janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc.".split())
