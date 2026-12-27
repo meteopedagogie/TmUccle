@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Température moyenne mensuelle à Uccle : relevés horaires de l'IRM et projection à 7 jours.
+"""Température moyenne mensuelle à Uccle : relevés horaires de l'IRM et projection à 14 jours.
 
 Journée = 0 h à 24 h en temps universel (UTC), comme dans la liste publiée par l'IRM.
 Usage : python uccle.py [--tout]   (--tout refait aussi les scores, l'archive et l'image)
@@ -21,17 +21,33 @@ UTC, BXL = dt.timezone.utc, ZoneInfo("Europe/Brussels")
 JOUR, HEURE = dt.timedelta(days=1), dt.timedelta(hours=1)
 WFS = "https://opendata.meteo.be/service/ows"
 LISTE = "https://www.meteo.be/resources/climatology/uccle_month/Uccle_observations.txt"
+ENSEMBLE = "https://ensemble-api.open-meteo.com/v1/ensemble"
 PREV = "https://api.open-meteo.com/v1/forecast"
 ANCIENS = "https://previous-runs-api.open-meteo.com/v1/forecast"
 POINT = {"latitude": 50.798, "longitude": 4.359, "timezone": "GMT"}
 MODELES = {"ecmwf_aifs025_single": "Européen IA (AIFS)", "ecmwf_ifs": "Européen classique (IFS)",
            "icon_global": "ICON Global"}
+ENSEMBLES = {"ecmwf_aifs025_ensemble_mean": "Ensemble IA (AIFS)", "ecmwf_ifs025_ensemble_mean": "Ensemble classique (IFS)"}
+TOUS = {**MODELES, **ENSEMBLES}
+HORIZON = 14
+
+
+def recette(k):
+    """Modèles moyennés à k jours d'échéance."""
+    if k <= 5:
+        return list(MODELES)
+    if k <= 7:
+        return list(TOUS)
+    return [m for m in TOUS if m != "icon_global"]
+
+
 # Normales mensuelles 1991-2020 (IRM)
 NORMALES = [3.7, 4.2, 7.1, 10.4, 13.9, 16.7, 18.7, 18.4, 15.2, 11.3, 7.2, 4.3]
 # Écart type des anomalies quotidiennes par mois, et leur persistance d'un jour à l'autre (Uccle, 2005-2026)
 SIGMA, PERSISTANCE = [3.91, 3.94, 3.43, 3.58, 3.46, 3.42, 3.16, 2.94, 2.77, 3.10, 3.16, 3.92], 0.81
-# Erreur type de la moyenne des trois modèles, de 0 à 7 jours (test octobre-décembre 2026)
-ERREUR, LIEN = [0.4, 0.6, 0.7, 0.85, 1.0, 1.4, 1.8, 2.2], 0.5
+# Erreur type de la prévision retenue, de 0 à 14 jours, et lien entre les erreurs de deux jours successifs (test avril-décembre 2026)
+ERREUR = [0.4, 0.6, 0.7, 0.85, 1.1, 1.4, 1.65, 2.05, 2.6, 3.0, 3.4, 3.4, 3.4, 3.6, 4.0]
+LIENS = [0.7] * 7 + [0.75] * 7
 PART_BIAIS, ECHEANCE_BIAIS = 0.5, 5   # on corrige la moitié du biais, jusqu'à 5 jours
 TOLERANCE = 0.1                       # écart admis entre notre calcul et l'IRM
 MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
@@ -109,18 +125,28 @@ def liste_publiee():
 
 
 def previsions():
-    """{modèle: {instant UTC: température}}, des 3 derniers jours aux 7 prochains."""
-    h = telecharger(PREV, {**POINT, "hourly": "temperature_2m", "models": ",".join(MODELES),
-                           "past_days": 3, "forecast_days": 8}).json()["hourly"]
-    T = [dt.datetime.fromisoformat(t).replace(tzinfo=UTC) for t in h["time"]]
-    return {m: {t: v for t, v in zip(T, h[f"temperature_2m_{m}"]) if v is not None} for m in MODELES}
+    """{modèle: {instant UTC: température}}, des 3 derniers jours aux 14 prochains."""
+    sortie = {}
+    for url, liste in ((PREV, MODELES), (ENSEMBLE, ENSEMBLES)):
+        try:
+            h = telecharger(url, {**POINT, "hourly": "temperature_2m", "models": ",".join(liste),
+                                  "past_days": 3, "forecast_days": HORIZON + 1}).json()["hourly"]
+        except (requests.RequestException, KeyError, ValueError) as e:
+            if liste is MODELES:
+                raise
+            print("Ensembles indisponibles :", e)
+            continue
+        T = [dt.datetime.fromisoformat(t).replace(tzinfo=UTC) for t in h["time"]]
+        for m in liste:
+            sortie[m] = {t: v for t, v in zip(T, h[f"temperature_2m_{m}"]) if v is not None}
+    return sortie
 
 
 def anciennes_previsions():
     """{modèle: {échéance: {jour: moyenne prévue}}} sur les 40 derniers jours."""
     noms = ["temperature_2m"] + [f"temperature_2m_previous_day{k}" for k in range(1, 8)]
     sortie = {}
-    for m in MODELES:
+    for m in TOUS:
         h = telecharger(ANCIENS, {**POINT, "hourly": ",".join(noms), "models": m, "past_days": 40,
                                   "forecast_days": 1}).json()["hourly"]
         sortie[m] = {}
@@ -169,8 +195,10 @@ def journalier(H, publie, anciens, aujourdhui):
 
 def calcul_scores(P, V):
     """Biais et erreur moyenne : 30 derniers jours (correction) et par mois (classement)."""
-    ens = {k: {d: moyenne([P[m][k][d] for m in MODELES]) for d in P["ecmwf_ifs"][k]
-               if all(d in P[m][k] for m in MODELES)} for k in range(8)}
+    ens = {}
+    for k in range(8):
+        S = [P[m][k] for m in recette(k) if P[m][k]]   # ICON Global n'a pas d'archive à 7 jours
+        ens[k] = {d: moyenne([x[d] for x in S]) for d in set.intersection(*map(set, S))} if S else {}
     fin = max(V)
     biais, mensuel = {}, []
     premier = min(d for m in P for d in P[m][0])
@@ -192,7 +220,7 @@ def jours_prevus(H, F, biais, aujourdhui):
     """{modèle: {jour: moyenne}} : les heures observées remplacent les heures prévues."""
     sortie = {m: {} for m in F}
     for m, T in F.items():
-        for k in range(-3, 8):
+        for k in range(-3, HORIZON + 1):
             d = aujourdhui + k * JOUR
             z = dt.datetime(d.year, d.month, d.day, tzinfo=UTC)
             c = PART_BIAIS * biais.get(m, [0.0] * 8)[max(k, 0)] if k <= ECHEANCE_BIAIS else 0.0
@@ -206,12 +234,14 @@ def jours_prevus(H, F, biais, aujourdhui):
 
 
 def projection(V, J, aujourdhui):
-    """Projection du mois en cours par modèle, moyenne des trois et fourchette à 80 %."""
+    """Projection du mois en cours par modèle, prévision retenue et fourchette à 80 %."""
     n = calendar.monthrange(aujourdhui.year, aujourdhui.month)[1]
     jours = [aujourdhui.replace(day=i + 1) for i in range(n)]
     ens = {}
     for d in sorted({d for m in J for d in J[m]}):
-        ens[d] = moyenne([J[m][d] for m in J if d in J[m]])
+        q = [J[m][d] for m in recette((d - aujourdhui).days) if d in J.get(m, {})]
+        if q:
+            ens[d] = moyenne(q)
     trous = [d for d in jours if d < aujourdhui and d not in V and d not in ens]
 
     def valeur(d, S):
@@ -221,17 +251,20 @@ def projection(V, J, aujourdhui):
 
     par = {m: moyenne([valeur(d, J[m]) for d in jours]) for m in J}
     centre = moyenne([valeur(d, ens) for d in jours])
-    # Incertitude cumulée : erreurs des modèles, puis variabilité naturelle au-delà de 7 jours
-    e = []
-    part = max(0.0, 1 - sum(x is not None for x in heures_du_jour(releves, aujourdhui)) / 24) if releves else 1.0
+    # Incertitude cumulée : erreurs des modèles, puis variabilité naturelle au-delà de 14 jours
+    part = 1 - sum(x is not None for x in heures_du_jour(releves, aujourdhui)) / 24
+    e, lien = [], []
     for d in jours:
         k = (d - aujourdhui).days
         if k >= 0:
-            e.append((ERREUR[k] * (part if k == 0 else 1), LIEN) if k <= 7 else (SIGMA[d.month - 1], PERSISTANCE))
+            e.append(ERREUR[k] * (part if k == 0 else 1) if k <= HORIZON else max(SIGMA[d.month - 1], ERREUR[-1] * .9))
+            lien.append(LIENS[k] if k < len(LIENS) else PERSISTANCE)
     var = 0.0
-    for i, (si, _) in enumerate(e):
-        for j, (sj, rj) in enumerate(e[:i + 1]):
-            var += (1 if i == j else 2) * si * sj * min(e[i][1], rj) ** (i - j)
+    for i in range(len(e)):
+        rho = 1.0
+        for j in range(i, len(e)):
+            var += (1 if i == j else 2) * e[i] * e[j] * rho
+            rho *= lien[j]
     marge = 1.28 * math.sqrt(var) / n
     courbe, s = [], 0.0
     for i, d in enumerate(jours):
@@ -267,14 +300,17 @@ def image(V, J, R, aujourdhui, maintenant):
         q = [d for d in sorted(J[m]) if aujourdhui <= d <= fin]
         debut = [(x(obs[-1]), V[obs[-1]])] if obs else []
         P = debut + [(x(d), J[m][d]) for d in q]
-        haut.plot(*zip(*P), color=teintes[m], lw=2.6, zorder=3, marker="o" if len(P) < 3 else None, label=nom)
+        haut.plot(*zip(*P), color=teintes[m], lw=1.8, zorder=3, marker="o" if len(P) < 3 else None, label=nom)
+    q = [d for d in sorted(R["ens"]) if aujourdhui <= d <= fin]
+    haut.plot(*zip(*(([(x(obs[-1]), V[obs[-1]])] if obs else []) + [(x(d), R["ens"][d]) for d in q])), color=rouge, lw=4,
+              zorder=4, marker="o" if len(q) < 2 else None, label="Projection retenue")
     if obs:
         haut.plot([x(d) for d in obs], [V[d] for d in obs], color=noir, lw=3.2, marker="o", ms=6, zorder=4, label="Observé (IRM)")
     haut.set_title("Température moyenne de chaque jour", loc="left", fontsize=17, fontweight="bold", color=noir, pad=30)
     h, l = haut.get_legend_handles_labels()
-    ordre = ([len(l) - 1] if obs else []) + list(range(1, 4)) + [0]
-    haut.legend([h[i] for i in ordre], [l[i] for i in ordre], loc="lower left", bbox_to_anchor=(-.012, .985), ncol=5,
-                frameon=False, fontsize=13.5, handlelength=1.5, columnspacing=1.6)
+    ordre = ([5] if obs else []) + [4, 1, 2, 3, 0]
+    haut.legend([h[i] for i in ordre], [l[i] for i in ordre], loc="lower left", bbox_to_anchor=(-.012, .985), ncol=6,
+                frameon=False, fontsize=13.5, handlelength=1.3, columnspacing=1.3)
     i0 = len(obs)
     C = R["courbe"]
     X = list(range(1, len(C) + 1))
@@ -344,25 +380,26 @@ def readme(V, J, R, H, scores, alertes, aujourdhui):
         L += ["> **À vérifier :** " + " ; ".join(alertes), ""]
     L += ["![Température moyenne à Uccle](images/uccle.png)", "", "*Image refaite une fois par jour ; chiffres actualisés chaque heure.*", "",
           "## Projection du mois par modèle", "", "| Modèle | Fin de mois |", "|---|---|"]
-    L += [f"| {nom} | {nb(R['par'][m], 2)} °C |" for m, nom in MODELES.items()]
-    L += [f"| **Moyenne des trois** | **{nb(R['centre'], 2)} °C** |", ""]
-    reste = (R["jours"][-1] - aujourdhui).days - 7
+    L += [f"| {nom} | {nb(R['par'][m], 2)} °C |" for m, nom in TOUS.items() if m in R["par"]]
+    L += [f"| **Projection retenue** | **{nb(R['centre'], 2)} °C** |", ""]
+    reste = (R["jours"][-1] - aujourdhui).days - HORIZON
     if reste > 0:
-        L += [f"Au-delà de 7 jours, les {reste} derniers jours du mois sont complétés par la normale.", ""]
-    L += ["## Prévision des moyennes quotidiennes", "", "| Jour | " + " | ".join(MODELES.values()) + " | Moyenne |", "|---|" + "---|" * 4]
-    for k in range(8):
+        L += [f"Au-delà de {HORIZON} jours, la fin du mois ({reste} jour{'s' * (reste > 1)}) est complétée par la normale.", ""]
+    L += ["## Prévision des moyennes quotidiennes", "", "| Jour | " + " | ".join(TOUS.values()) + " | Retenu |", "|---|" + "---|" * 6]
+    for k in range(HORIZON + 1):
         d = aujourdhui + k * JOUR
-        L.append(f"| {date_fr(d)} | " + " | ".join(nb(J[m].get(d)) for m in MODELES) + f" | **{nb(R['ens'].get(d))}** |")
-    L += ["", "La journée en cours mélange les heures déjà observées et les heures prévues.", ""]
+        L.append(f"| {date_fr(d)} | " + " | ".join(nb(J.get(m, {}).get(d)) for m in TOUS) + f" | **{nb(R['ens'].get(d))}** |")
+    L += ["", "La journée en cours mélange les heures déjà observées et les heures prévues. Valeur retenue : moyenne des trois modèles jusqu'à 5 jours, "
+          "des cinq à 6 et 7 jours, puis des quatre versions européennes jusqu'à 14 jours.", ""]
     mm = sorted({r["mois"] for r in scores})
     if mm:
         a, m = map(int, mm[-1].split("-"))
         S = {(r["modele"], int(r["echeance"])): r for r in scores if r["mois"] == mm[-1]}
-        noms = {**MODELES, "moyenne": "Moyenne des trois"}
+        noms = {**TOUS, "moyenne": "Projection retenue"}
         n = max(int(r["jours"]) for r in S.values())
         L += [f"## Quel modèle est le meilleur ? {MOIS[m - 1].capitalize()} {a}", "",
               f"Erreur moyenne sur la température moyenne quotidienne, prévisions brutes, {n} jour{'s' * (n > 1)}. En gras, le meilleur.", "",
-              "| Prévision faite | " + " | ".join(noms.values()) + " |", "|---|" + "---|" * 4]
+              "| Prévision faite | " + " | ".join(noms.values()) + " |", "|---|" + "---|" * 6]
         for k in range(1, 8):
             E = {q: float(S[q, k]["erreur"]) for q in noms if (q, k) in S}
             if E:
@@ -379,8 +416,9 @@ def readme(V, J, R, H, scores, alertes, aujourdhui):
     L += ["## Méthode", "",
           "- **Moyenne du jour :** les 24 moyennes horaires de l'IRM, de 0 h à 24 h en temps universel (1 h à 1 h en heure belge d'hiver, 2 h à 2 h en été). "
           "Ce calcul est comparé chaque jour à la valeur publiée ; au-delà de 0,1 °C d'écart, la valeur de l'IRM est retenue et l'écart signalé.",
-          "- **Prévisions :** moyenne des 24 températures horaires de chaque modèle, jusqu'à 7 jours. La moitié du biais des 30 derniers jours est corrigée, jusqu'à 5 jours d'échéance.",
-          "- **Fourchette :** erreurs passées de la moyenne des trois modèles, puis variabilité naturelle d'Uccle au-delà de 7 jours. Elle est indicative.", "",
+          "- **Prévisions :** moyenne des 24 températures horaires de chaque modèle, jusqu'à 14 jours (7 pour ICON Global). "
+          "Les ensembles sont la moyenne de 51 scénarios. La moitié du biais des 30 derniers jours est corrigée, jusqu'à 5 jours d'échéance.",
+          "- **Fourchette :** erreurs passées des prévisions, mesurées d'avril à décembre 2026, puis variabilité naturelle d'Uccle au-delà de 14 jours. Elle est indicative.", "",
           "## Fichiers", "",
           "- `donnees/journalier.csv` : moyennes quotidiennes, calculées et publiées", "- `donnees/horaires_AAAA.csv` : relevés horaires",
           "- `donnees/previsions.csv` : prévisions archivées chaque jour", "- `donnees/projections.csv` : projection du mois, jour après jour",
@@ -454,7 +492,7 @@ def principal(tout=False, maintenant=None):
         L += [{"emission": cle, "jour": d.isoformat(), "modele": m, "prevision": round(J[m][d], 2)}
               for m in J for d in sorted(J[m]) if d >= aujourdhui]
         ecrire_csv("donnees/previsions.csv", ["emission", "jour", "modele", "prevision"], L)
-        champs = ["emission", "mois", *MODELES, "moyenne", "bas", "haut"]
+        champs = ["emission", "mois", *TOUS, "moyenne", "bas", "haut"]
         L = [r for r in lire_csv("donnees/projections.csv") if r["emission"] != cle]
         L.append({"emission": cle, "mois": cle[:7], **{m: round(x, 2) for m, x in R["par"].items()},
                   "moyenne": round(R["centre"], 2), "bas": round(R["bas"], 2), "haut": round(R["haut"], 2)})
