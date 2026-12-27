@@ -444,7 +444,7 @@ def image_annee(B, repere):
     debuts = [q(dt.date(an, m, 1)) for m in range(1, 13)] + [n + 1]
     milieux = [(a + b) / 2 for a, b in zip(debuts, debuts[1:])]
     fig = plt.figure(figsize=(16, 9), dpi=120, facecolor="white")
-    haut, bas = fig.add_axes([.055, .50, .79, .30]), fig.add_axes([.055, .155, .79, .255])
+    haut, bas = fig.add_axes([.055, .56, .79, .245]), fig.add_axes([.055, .125, .79, .345])
     # barres mensuelles
     E = {m: e for m, (e, _) in B["mois"].items()}
     haut.axhline(0, color="#999", lw=1.5, zorder=3)
@@ -465,7 +465,7 @@ def image_annee(B, repere):
     if repere and repere["annee"] != an:
         bas.plot([q(d) for d in repere["jours"]], repere["courbe"], color="#b5b5b5", lw=2.6, zorder=2)
         etiquettes.append((repere["courbe"][-1], f"{repere['annee']}", 14, "#8a8a8a", "bold"))
-        valeurs += repere["courbe"][20:]
+        valeurs += repere["courbe"]
     elif P or B["complet"]:
         y = RECORD - moyenne([normale(dt.date(an, 1, 1) + i * JOUR) for i in range(n)])
         bas.axhline(y, color="#555", lw=1.8, ls=(0, (2, 2)), zorder=1)
@@ -474,7 +474,8 @@ def image_annee(B, repere):
     if C:
         X = [q(d) for d in B["jours"]]
         bas.plot(X, C, color=noir, lw=3.2, zorder=4)
-        valeurs += C[20:] or C
+        bas.plot(X[0], C[0], "o", ms=7, color=noir, zorder=4, clip_on=False)   # 1er janvier
+        valeurs += C
         x, y = X[-1], C[-1]
         if P:
             bas.plot([x] + [q(d) for d, _ in P["suite"]], [y] + [v for _, v in P["suite"]], color=rouge, lw=3.4, zorder=5)
@@ -493,7 +494,7 @@ def image_annee(B, repere):
     bas.set_title("Écart à la normale depuis le 1er janvier", loc="left", fontsize=17, fontweight="bold", color=noir, pad=8)
     # étiquettes de droite, écartées pour ne pas se toucher
     y0, y1 = bas.get_ylim()
-    pt = .255 * 9 * 72 / (y1 - y0)
+    pt = .345 * 9 * 72 / (y1 - y0)
     etiquettes.sort()
     pos = [e[0] * pt for e in etiquettes]
     ecart = [(a[2] + b[2]) / 2 * 1.25 for a, b in zip(etiquettes, etiquettes[1:])]
