@@ -2,7 +2,7 @@ name: Suivi horaire Uccle
 
 on:
   schedule:
-    - cron: "25 * * * *"   # chaque heure, a la minute 25
+    - cron: "10,40 * * * *"   # deux fois par heure, GitHub saute parfois un passage
   workflow_dispatch:       # bouton "Run workflow" : refait tout, image comprise
 
 permissions:
