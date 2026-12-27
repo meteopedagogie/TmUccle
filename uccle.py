@@ -488,9 +488,9 @@ def image_annee(B, reperes):
     teintes = ["#b5b5b5"] if len(reperes) == 1 else ["#d9a441", "#7fa3c7"]
     for rep, c in zip(reperes, teintes):
         pts = [(q(dt.date(an, d.month, d.day)), v) for d, v in zip(rep["jours"], rep["courbe"]) if (d.month, d.day) != (2, 29)]
-        bas.plot(*zip(*pts), color=c, lw=2.6, zorder=2)
+        bas.plot(*zip(*pts), color=c, lw=2.4, zorder=2)
         etiquettes.append((rep["courbe"][-1], f"{rep['annee']} : {nb(rep['moyenne'])} °C", 15, c if len(reperes) > 1 else "#8a8a8a", "bold"))
-        valeurs += rep["courbe"]
+        valeurs += rep["courbe"][10:]   # leurs tout premiers jours peuvent sortir du cadre
     if C:
         X = [q(d) for d in B["jours"]]
         bas.plot(X, C, color=noir, lw=3.2, zorder=4)
