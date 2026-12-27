@@ -484,12 +484,12 @@ def image_annee(B, reperes):
     haut.set_title("Écart de chaque mois à la normale (°C)", loc="left", fontsize=17, fontweight="bold", color=noir, pad=8)
     # écart depuis le 1er janvier
     bas.axhline(0, color="#999", lw=2, ls=(0, (5, 4)), zorder=1)
-    valeurs, etiquettes = [0.0], [(0.0, "normale", 14, gris, "normal")]
+    valeurs, etiquettes = [0.0], [(0.0, f"normale : {nb(moyenne([normale(dt.date(an, 1, 1) + i * JOUR) for i in range(n)]))} °C", 14, gris, "normal")]
     teintes = ["#b5b5b5"] if len(reperes) == 1 else ["#d9a441", "#7fa3c7"]
     for rep, c in zip(reperes, teintes):
         pts = [(q(dt.date(an, d.month, d.day)), v) for d, v in zip(rep["jours"], rep["courbe"]) if (d.month, d.day) != (2, 29)]
         bas.plot(*zip(*pts), color=c, lw=2.4, zorder=2)
-        etiquettes.append((rep["courbe"][-1], f"{rep['annee']} : {nb(rep['moyenne'])} °C", 15, c if len(reperes) > 1 else "#8a8a8a", "bold"))
+        etiquettes.append((rep["courbe"][-1], f"{rep['annee']} : {nb(rep['courbe'][-1], 1, True)} °C", 15, c if len(reperes) > 1 else "#8a8a8a", "bold"))
         valeurs += rep["courbe"][10:]   # leurs tout premiers jours peuvent sortir du cadre
     if C:
         X = [q(d) for d in B["jours"]]
@@ -500,9 +500,11 @@ def image_annee(B, reperes):
         if P:
             bas.plot([x] + [q(d) for d, _ in P["suite"]], [y] + [v for _, v in P["suite"]], color=rouge, lw=3.4, zorder=5)
             x, y = q(P["suite"][-1][0]), P["suite"][-1][1]
-            etiquettes.append((y, f"{nb(P['centre'])} °C", 27, rouge, "bold"))
+            etiquettes.append((y, f"{nb(y, 1, True)} °C", 30, rouge, "bold"))
+            sous_titre = f"projection : {nb(P['centre'])} °C"
         else:
-            etiquettes.append((y, f"{nb(B['moyenne'])} °C" if B["complet"] else f"{nb(y, 1, True)} °C", 27, noir, "bold"))
+            etiquettes.append((y, f"{nb(y, 1, True)} °C", 30, noir, "bold"))
+            sous_titre = f"moyenne : {nb(B['moyenne'])} °C" if B["complet"] else "à ce jour"
         bas.plot(x, y, "o", ms=11, color=rouge if P else noir, mec="white", mew=2, zorder=6, clip_on=False)
     b0, b1 = min(-.4, min(valeurs)), max(2.0, max(valeurs))
     bas.set_ylim(b0 - .08 * (b1 - b0), b1 + .12 * (b1 - b0))
@@ -517,7 +519,8 @@ def image_annee(B, reperes):
     pt = .345 * 9 * 72 / (y1 - y0)
     etiquettes.sort()
     pos = [e[0] * pt for e in etiquettes]
-    ecart = [(a[2] + b[2]) / 2 * 1.25 for a, b in zip(etiquettes, etiquettes[1:])]
+    # le grand chiffre porte une seconde ligne en dessous : il lui faut plus de place vers le bas
+    ecart = [(a[2] + b[2]) / 2 * 1.25 + (20 if b[2] == 30 else 0) for a, b in zip(etiquettes, etiquettes[1:])]
     for _ in range(60):
         for i, g in enumerate(ecart):
             d = g - (pos[i + 1] - pos[i])
@@ -527,6 +530,9 @@ def image_annee(B, reperes):
     for (y, t, taille, c, gras), p in zip(etiquettes, pos):
         bas.annotate(t, (n + 3, y), xytext=(10, p - y * pt), textcoords="offset points", va="center", fontsize=taille,
                      fontweight=gras, color=c, annotation_clip=False)
+        if taille == 30:
+            bas.annotate(sous_titre, (n + 3, y), xytext=(11, p - y * pt - 27), textcoords="offset points", va="center", fontsize=15,
+                         fontweight="bold", color=c, annotation_clip=False)
     for a in (haut, bas):
         a.set_xlim(0, n + 3)
         a.tick_params(length=0, labelsize=14, colors="#555", pad=7)
@@ -556,7 +562,8 @@ def readme_annee(B, aujourdhui):
               f"| Température moyenne depuis le 1er janvier | {nb(B['moyenne'], 2)} °C |"]
         if B["projection"]:
             p = B["projection"]
-            L.append(f"| **Projection pour l'année {an}** | **{nb(p['centre'], 2)} °C** (± {nb(p['marge'], 2)}) |")
+            L.append(f"| **Anomalie annuelle finale (projection)** | **{nb(p['suite'][-1][1], 2, True)} °C** |")
+            L.append(f"| **Température moyenne de l'année {an} (projection)** | **{nb(p['centre'], 2)} °C** (± {nb(p['marge'], 2)}) |")
         L.append("")
     L += [f"![Année {an} à Uccle](images/uccle_annee_{an}.png)", ""]
     if not B["projection"] and not B["complet"]:
