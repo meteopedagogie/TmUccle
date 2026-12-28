@@ -404,6 +404,7 @@ def image(V, J, R, aujourdhui, maintenant):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib import font_manager as fm
+    from signature import signer
     for p in ("Regular", "Bold"):
         fm.fontManager.addfont(f"polices/Inter-{p}.otf")
     plt.rcParams["font.family"] = "Inter"
@@ -474,7 +475,7 @@ def image(V, J, R, aujourdhui, maintenant):
     fig.text(.03, .892, f"Observations jusqu'au {date_fr(obs[-1], True)}, puis projection" if obs
              else f"Projection au {date_fr(aujourdhui, True)}", fontsize=16.5, color=gris)
     fig.text(.97, .06, "Source : IRM ; prévisions CEPMMT et DWD, via Open-Meteo", ha="right", fontsize=15, fontweight="bold", color=noir)
-    fig.text(.97, .025, "Réalisation : @MeteoPedagogie", ha="right", fontsize=15, fontweight="bold", color=noir)
+    signer(fig, .97, .025, "Réalisation : @MeteoPedagogie", ha="right", fontsize=15, fontweight="bold", color=noir)
     fig.savefig("images/uccle.png")
     plt.close(fig)
 
@@ -505,6 +506,7 @@ def image_annee(B, reperes):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib import font_manager as fm
+    from signature import signer
     for p in ("Regular", "Bold"):
         fm.fontManager.addfont(f"polices/Inter-{p}.otf")
     plt.rcParams["font.family"] = "Inter"
@@ -614,7 +616,7 @@ def image_annee(B, reperes):
     fig.text(.03, .892, sous, fontsize=16.5, color=gris)
     source = "Source : IRM ; prévisions CEPMMT et DWD, via Open-Meteo" if P else "Source : IRM"
     fig.text(.97, .06, source, ha="right", fontsize=15, fontweight="bold", color=noir)
-    fig.text(.97, .025, "Réalisation : @MeteoPedagogie", ha="right", fontsize=15, fontweight="bold", color=noir)
+    signer(fig, .97, .025, "Réalisation : @MeteoPedagogie", ha="right", fontsize=15, fontweight="bold", color=noir)
     fig.savefig(f"images/uccle_annee_{an}.png")
     plt.close(fig)
 
@@ -722,7 +724,7 @@ def readme(V, J, R, H, scores, alertes, aujourdhui, B):
           "- `donnees/previsions.csv` : prévisions archivées chaque jour", "- `donnees/projections.csv` : projection du mois, jour après jour",
           "- `donnees/scores.csv` : erreurs des modèles, mois par mois", "- `donnees/mensuel.csv` : mois terminés", "- `donnees/reperes.csv` : années les plus chaudes, pour comparaison", "- `images/uccle_annee_AAAA.png` : graphique de chaque année", "",
           "Sources : [IRM](https://opendata.meteo.be) (CC BY 4.0) ; CEPMMT et DWD via [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Police : Inter (licence OFL).", "",
-          "Réalisation : @MeteoPedagogie"]
+          "Réalisation : @MeteoPedagogie <img src='logo/logo-meteo-pedagogie.png' alt='Logo Météo Pédagogie' height='28' align='absmiddle'>"]
     with open("README.md", "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")
 
