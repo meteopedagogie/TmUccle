@@ -1,11 +1,11 @@
 # Température moyenne à Uccle : décembre 2026
 
-Dernier relevé pris en compte : **30 décembre 2026 à 15 h**, heure belge (8,5 °C en moyenne sur l'heure écoulée).
+Dernier relevé pris en compte : **30 décembre 2026 à 16 h**, heure belge (7,9 °C en moyenne sur l'heure écoulée).
 
 | | Température moyenne |
 |---|---|
 | Mois jusqu'au 29 décembre (observé) | 7,18 °C |
-| Journée du 30 décembre, provisoire (14 h sur 24) | 9,4 °C |
+| Journée du 30 décembre, provisoire (15 h sur 24) | 9,3 °C |
 | **Projection pour décembre 2026** | **7,2 °C** |
 | Fourchette (8 chances sur 10, indicative) | 7,1 à 7,2 °C |
 | Normale 1991-2020 | 4,3 °C |
@@ -30,27 +30,27 @@ Dernier relevé pris en compte : **30 décembre 2026 à 15 h**, heure belge (8,5
 | Modèle | Fin de mois |
 |---|---|
 | Européen IA (AIFS) | 7,17 °C |
-| Européen classique (IFS) | 7,16 °C |
+| Européen classique (IFS) | 7,15 °C |
 | ICON Global | 7,18 °C |
 | Ensemble IA (AIFS) | 7,18 °C |
-| Ensemble classique (IFS) | 7,15 °C |
+| Ensemble classique (IFS) | 7,16 °C |
 | **Projection retenue** | **7,17 °C** |
 
 ## Prévision des moyennes quotidiennes
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu |
 |---|---|---|---|---|---|---|
-| 30 décembre | 8,8 | 8,7 | 8,8 | 8,8 | 8,7 | **8,8** |
-| 31 décembre | 5,2 | 4,9 | 5,4 | 5,3 | 4,7 | **5,1** |
-| 1er janvier | 4,4 | 3,0 | 4,3 | 4,3 | 3,0 | **3,9** |
-| 2 janvier | 3,2 | 2,3 | 2,7 | 3,0 | 2,0 | **2,7** |
-| 3 janvier | 3,1 | 1,7 | 3,3 | 2,7 | 1,9 | **2,7** |
-| 4 janvier | 2,7 | 2,3 | 2,3 | 2,7 | 1,7 | **2,4** |
-| 5 janvier | 5,0 | 5,7 | 0,4 | 5,2 | 3,6 | **4,0** |
+| 30 décembre | 8,8 | 8,7 | 8,8 | 8,8 | 8,8 | **8,7** |
+| 31 décembre | 5,2 | 4,5 | 5,4 | 5,4 | 4,8 | **5,0** |
+| 1er janvier | 4,4 | 3,1 | 4,3 | 4,1 | 3,2 | **4,0** |
+| 2 janvier | 3,2 | 2,1 | 2,7 | 3,1 | 2,2 | **2,6** |
+| 3 janvier | 3,1 | 1,7 | 3,3 | 2,8 | 1,8 | **2,7** |
+| 4 janvier | 2,7 | 2,0 | 2,3 | 2,8 | 1,6 | **2,3** |
+| 5 janvier | 5,0 | 5,0 | 0,4 | 5,1 | 3,4 | **3,8** |
 | 6 janvier | 7,4 | 5,0 | – | 6,6 | 5,6 | **6,2** |
 | 7 janvier | 5,3 | 2,4 | – | 7,0 | 6,1 | **5,2** |
-| 8 janvier | 8,7 | 3,1 | – | 6,7 | 6,6 | **6,3** |
-| 9 janvier | 8,9 | 2,9 | – | 6,2 | 6,5 | **6,1** |
+| 8 janvier | 8,7 | 3,1 | – | 7,8 | 6,6 | **6,5** |
+| 9 janvier | 8,9 | 2,9 | – | 6,7 | 6,5 | **6,3** |
 
 La journée en cours mélange les heures déjà observées et les heures prévues. Valeur retenue : moyenne des trois modèles jusqu'à 5 jours, des cinq à 6 et 7 jours, puis des quatre versions européennes jusqu'à 10 jours.
 
@@ -74,7 +74,7 @@ Les mêmes modèles européens (IFS et AIFS) sous deux formes : une prévision u
 
 | | Déterministes européens | Ensembles européens |
 |---|---|---|
-| **Projection pour décembre 2026** | 7,17 °C | 7,17 °C |
+| **Projection pour décembre 2026** | 7,16 °C | 7,17 °C |
 | Erreur 1 jour avant | 0,55 °C | **0,50 °C** |
 | Erreur 2 jours avant | 0,69 °C | **0,63 °C** |
 | Erreur 3 jours avant | **0,72 °C** | 0,75 °C |
