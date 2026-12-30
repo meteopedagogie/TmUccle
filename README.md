@@ -29,28 +29,28 @@ Dernier relevé pris en compte : **30 décembre 2026 à 3 h**, heure belge (9,7 
 
 | Modèle | Fin de mois |
 |---|---|
-| Européen IA (AIFS) | 7,18 °C |
-| Européen classique (IFS) | 7,15 °C |
+| Européen IA (AIFS) | 7,17 °C |
+| Européen classique (IFS) | 7,16 °C |
 | ICON Global | 7,19 °C |
-| Ensemble IA (AIFS) | 7,17 °C |
-| Ensemble classique (IFS) | 7,14 °C |
+| Ensemble IA (AIFS) | 7,18 °C |
+| Ensemble classique (IFS) | 7,15 °C |
 | **Projection retenue** | **7,17 °C** |
 
 ## Prévision des moyennes quotidiennes
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu |
 |---|---|---|---|---|---|---|
-| 30 décembre | 8,8 | 8,6 | 8,9 | 8,8 | 8,5 | **8,7** |
-| 31 décembre | 5,3 | 4,8 | 5,7 | 5,2 | 4,6 | **5,2** |
-| 1er janvier | 5,0 | 3,0 | 4,1 | 4,4 | 3,0 | **4,0** |
-| 2 janvier | 3,0 | 2,4 | 2,5 | 3,2 | 2,1 | **2,7** |
-| 3 janvier | 2,6 | 1,8 | 3,0 | 2,4 | 1,6 | **2,5** |
-| 4 janvier | 2,2 | 2,0 | 1,5 | 2,6 | 1,4 | **1,9** |
-| 5 janvier | 5,6 | 5,7 | 0,0 | 5,0 | 2,1 | **3,7** |
-| 6 janvier | 6,3 | 6,2 | – | 5,5 | 3,5 | **5,4** |
-| 7 janvier | 8,6 | 7,0 | – | 5,7 | 4,7 | **6,5** |
-| 8 janvier | 10,9 | 4,8 | – | 6,8 | 5,7 | **7,0** |
-| 9 janvier | – | – | – | – | – | **–** |
+| 30 décembre | 8,8 | 8,7 | 8,9 | 8,9 | 8,6 | **8,8** |
+| 31 décembre | 5,2 | 4,8 | 5,7 | 5,2 | 4,6 | **5,2** |
+| 1er janvier | 5,1 | 3,1 | 4,1 | 4,7 | 3,3 | **4,1** |
+| 2 janvier | 3,4 | 2,0 | 2,5 | 3,6 | 2,5 | **2,7** |
+| 3 janvier | 3,4 | 1,7 | 3,0 | 2,5 | 1,7 | **2,7** |
+| 4 janvier | 3,3 | 2,0 | 1,5 | 2,6 | 1,4 | **2,3** |
+| 5 janvier | 7,2 | 5,7 | 0,0 | 4,9 | 2,1 | **4,0** |
+| 6 janvier | 8,0 | 6,2 | – | 6,0 | 3,5 | **5,9** |
+| 7 janvier | 7,5 | 7,0 | – | 6,2 | 4,7 | **6,4** |
+| 8 janvier | 7,4 | 4,8 | – | 6,2 | 5,7 | **6,0** |
+| 9 janvier | 10,3 | 6,8 | – | 6,3 | 5,9 | **7,3** |
 
 La journée en cours mélange les heures déjà observées et les heures prévues. Valeur retenue : moyenne des trois modèles jusqu'à 5 jours, des cinq à 6 et 7 jours, puis des quatre versions européennes jusqu'à 10 jours.
 
