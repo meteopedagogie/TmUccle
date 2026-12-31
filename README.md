@@ -1,11 +1,11 @@
 # Température moyenne à Uccle : décembre 2026
 
-Dernier relevé pris en compte : **31 décembre 2026 à 23 h**, heure belge (5,0 °C en moyenne sur l'heure écoulée).
+Dernier relevé pris en compte : **1er janvier 2027 à 0 h**, heure belge (5,1 °C en moyenne sur l'heure écoulée).
 
 | | Température moyenne |
 |---|---|
 | Mois jusqu'au 30 décembre (observé) | 7,23 °C |
-| Journée du 31 décembre, provisoire (22 h sur 24) | 5,1 °C |
+| Journée du 31 décembre, provisoire (23 h sur 24) | 5,1 °C |
 | **Projection pour décembre 2026** | **7,2 °C** |
 | Fourchette (8 chances sur 10, indicative) | 7,2 à 7,2 °C |
 | Normale des mêmes jours (1er au 30 décembre) | 4,3 °C |
@@ -47,17 +47,17 @@ Dernier relevé pris en compte : **31 décembre 2026 à 23 h**, heure belge (5,0
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu |
 |---|---|---|---|---|---|---|
-| 31 décembre | 5,1 | 5,0 | 5,1 | 5,1 | 5,0 | **5,1** |
-| 1er janvier | 4,2 | 3,0 | 4,1 | 3,8 | 2,9 | **3,8** |
-| 2 janvier | 3,2 | 2,5 | 2,5 | 3,0 | 2,0 | **2,7** |
-| 3 janvier | 2,3 | 1,7 | 2,2 | 2,4 | 1,4 | **2,1** |
-| 4 janvier | 1,9 | 1,5 | 2,2 | 1,6 | 0,5 | **1,9** |
-| 5 janvier | 3,3 | 2,9 | 3,0 | 2,9 | 2,2 | **3,0** |
-| 6 janvier | 7,2 | 6,9 | 7,4 | 6,4 | 5,0 | **6,6** |
-| 7 janvier | 9,1 | 4,3 | 9,3 | 7,5 | 5,4 | **7,1** |
-| 8 janvier | 4,9 | 1,8 | – | 7,6 | 6,3 | **5,2** |
-| 9 janvier | 2,0 | 0,0 | – | 7,1 | 6,1 | **3,8** |
-| 10 janvier | 1,4 | 0,3 | – | 5,9 | 5,6 | **3,3** |
+| 31 décembre | 5,1 | 5,1 | 5,1 | 5,1 | 5,1 | **5,1** |
+| 1er janvier | 4,2 | 3,0 | 4,3 | 3,6 | 2,9 | **3,8** |
+| 2 janvier | 3,2 | 2,5 | 2,6 | 3,1 | 2,4 | **2,8** |
+| 3 janvier | 2,3 | 1,7 | 2,0 | 2,2 | 1,4 | **2,0** |
+| 4 janvier | 1,9 | 1,5 | 2,1 | 2,1 | 1,1 | **1,8** |
+| 5 janvier | 3,3 | 2,9 | 2,8 | 3,6 | 3,4 | **3,0** |
+| 6 janvier | 7,2 | 6,9 | 7,4 | 7,2 | 6,9 | **7,1** |
+| 7 janvier | 9,1 | 4,3 | 9,3 | 8,0 | 6,0 | **7,4** |
+| 8 janvier | 4,9 | 1,8 | – | 7,2 | 5,0 | **4,7** |
+| 9 janvier | 2,0 | 0,0 | – | 6,3 | 4,5 | **3,2** |
+| 10 janvier | 1,4 | 0,3 | – | 5,5 | 4,7 | **3,0** |
 
 La journée en cours mélange les heures déjà observées et les heures prévues. Valeur retenue : moyenne des trois modèles jusqu'à 5 jours, des cinq à 6 et 7 jours, puis des quatre versions européennes jusqu'à 10 jours.
 
