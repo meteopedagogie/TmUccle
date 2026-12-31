@@ -1,11 +1,11 @@
 # Température moyenne à Uccle : décembre 2026
 
-Dernier relevé pris en compte : **31 décembre 2026 à 11 h**, heure belge (4,5 °C en moyenne sur l'heure écoulée).
+Dernier relevé pris en compte : **31 décembre 2026 à 12 h**, heure belge (5,7 °C en moyenne sur l'heure écoulée).
 
 | | Température moyenne |
 |---|---|
 | Mois jusqu'au 30 décembre (observé) | 7,23 °C |
-| Journée du 31 décembre, provisoire (10 h sur 24) | 5,0 °C |
+| Journée du 31 décembre, provisoire (11 h sur 24) | 5,1 °C |
 | **Projection pour décembre 2026** | **7,2 °C** |
 | Fourchette (8 chances sur 10, indicative) | 7,2 à 7,2 °C |
 | Normale 1991-2020 | 4,3 °C |
@@ -40,7 +40,7 @@ Dernier relevé pris en compte : **31 décembre 2026 à 11 h**, heure belge (4,5
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu |
 |---|---|---|---|---|---|---|
-| 31 décembre | 5,2 | 4,8 | 5,0 | 5,2 | 4,7 | **5,0** |
+| 31 décembre | 5,2 | 4,9 | 5,0 | 5,2 | 4,8 | **5,0** |
 | 1er janvier | 4,1 | 2,8 | 4,3 | 3,8 | 3,1 | **3,7** |
 | 2 janvier | 3,2 | 2,0 | 2,2 | 3,1 | 2,0 | **2,5** |
 | 3 janvier | 2,5 | 1,3 | 2,3 | 2,4 | 1,3 | **2,0** |
