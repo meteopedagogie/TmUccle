@@ -1,11 +1,11 @@
 # Température moyenne à Uccle : décembre 2026
 
-Dernier relevé pris en compte : **31 décembre 2026 à 9 h**, heure belge (3,8 °C en moyenne sur l'heure écoulée).
+Dernier relevé pris en compte : **31 décembre 2026 à 10 h**, heure belge (3,7 °C en moyenne sur l'heure écoulée).
 
 | | Température moyenne |
 |---|---|
 | Mois jusqu'au 30 décembre (observé) | 7,23 °C |
-| Journée du 31 décembre, provisoire (8 h sur 24) | 5,3 °C |
+| Journée du 31 décembre, provisoire (9 h sur 24) | 5,1 °C |
 | **Projection pour décembre 2026** | **7,2 °C** |
 | Fourchette (8 chances sur 10, indicative) | 7,2 à 7,2 °C |
 | Normale 1991-2020 | 4,3 °C |
@@ -40,8 +40,8 @@ Dernier relevé pris en compte : **31 décembre 2026 à 9 h**, heure belge (3,8 
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu |
 |---|---|---|---|---|---|---|
-| 31 décembre | 5,3 | 4,9 | 5,1 | 5,3 | 4,7 | **5,1** |
-| 1er janvier | 4,1 | 2,8 | 4,3 | 4,1 | 3,2 | **3,7** |
+| 31 décembre | 5,3 | 4,8 | 5,0 | 5,2 | 4,7 | **5,0** |
+| 1er janvier | 4,1 | 2,8 | 4,3 | 4,1 | 3,1 | **3,7** |
 | 2 janvier | 3,2 | 2,0 | 2,2 | 3,0 | 2,0 | **2,5** |
 | 3 janvier | 2,5 | 1,3 | 2,3 | 2,2 | 1,3 | **2,0** |
 | 4 janvier | 2,0 | 0,5 | 2,1 | 2,0 | 1,1 | **1,5** |
@@ -56,17 +56,17 @@ La journée en cours mélange les heures déjà observées et les heures prévue
 
 ## Quel modèle est le meilleur ? Décembre 2026
 
-Erreur moyenne sur la température moyenne quotidienne, prévisions brutes, 29 jours. En gras, le meilleur.
+Erreur moyenne sur la température moyenne quotidienne, prévisions brutes, 30 jours. En gras, le meilleur.
 
 | Prévision faite | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Projection retenue |
 |---|---|---|---|---|---|---|
-| 1 jour avant | 0,53 °C | 0,71 °C | 0,64 °C | **0,41 °C** | 0,67 °C | 0,56 °C |
-| 2 jours avant | 0,70 °C | 0,87 °C | 0,78 °C | **0,57 °C** | 0,86 °C | 0,67 °C |
-| 3 jours avant | 0,74 °C | 0,94 °C | 0,99 °C | **0,68 °C** | 0,95 °C | 0,70 °C |
-| 4 jours avant | 0,86 °C | 1,14 °C | 1,09 °C | **0,82 °C** | 1,12 °C | 0,90 °C |
-| 5 jours avant | **1,04 °C** | 1,47 °C | 1,49 °C | 1,20 °C | 1,43 °C | 1,22 °C |
-| 6 jours avant | **1,25 °C** | 1,94 °C | 1,84 °C | 1,55 °C | 1,73 °C | 1,47 °C |
-| 7 jours avant | **1,80 °C** | 2,43 °C | – | 1,86 °C | 2,38 °C | 2,02 °C |
+| 1 jour avant | 0,52 °C | 0,69 °C | 0,63 °C | **0,40 °C** | 0,66 °C | 0,54 °C |
+| 2 jours avant | 0,68 °C | 0,86 °C | 0,76 °C | **0,55 °C** | 0,85 °C | 0,65 °C |
+| 3 jours avant | 0,72 °C | 0,93 °C | 0,97 °C | **0,66 °C** | 0,95 °C | 0,69 °C |
+| 4 jours avant | 0,84 °C | 1,13 °C | 1,07 °C | **0,81 °C** | 1,12 °C | 0,89 °C |
+| 5 jours avant | **1,04 °C** | 1,47 °C | 1,47 °C | 1,20 °C | 1,44 °C | 1,22 °C |
+| 6 jours avant | **1,25 °C** | 1,94 °C | 1,82 °C | 1,55 °C | 1,75 °C | 1,47 °C |
+| 7 jours avant | **1,80 °C** | 2,43 °C | – | 1,88 °C | 2,40 °C | 2,03 °C |
 
 ## Déterministes ou ensembles ?
 
@@ -75,13 +75,13 @@ Les mêmes modèles européens (IFS et AIFS) sous deux formes : une prévision u
 | | Déterministes européens | Ensembles européens |
 |---|---|---|
 | **Projection pour décembre 2026** | 7,16 °C | 7,16 °C |
-| Erreur 1 jour avant | 0,55 °C | **0,50 °C** |
-| Erreur 2 jours avant | 0,69 °C | **0,63 °C** |
-| Erreur 3 jours avant | **0,72 °C** | 0,75 °C |
-| Erreur 4 jours avant | **0,84 °C** | 0,95 °C |
-| Erreur 5 jours avant | **1,16 °C** | 1,27 °C |
-| Erreur 6 jours avant | **1,47 °C** | 1,59 °C |
-| Erreur 7 jours avant | **1,96 °C** | 2,11 °C |
+| Erreur 1 jour avant | 0,53 °C | **0,49 °C** |
+| Erreur 2 jours avant | 0,67 °C | **0,61 °C** |
+| Erreur 3 jours avant | **0,71 °C** | 0,74 °C |
+| Erreur 4 jours avant | **0,83 °C** | 0,94 °C |
+| Erreur 5 jours avant | **1,16 °C** | 1,28 °C |
+| Erreur 6 jours avant | **1,47 °C** | 1,60 °C |
+| Erreur 7 jours avant | **1,97 °C** | 2,13 °C |
 
 De 8 à 10 jours, la comparaison repose sur les prévisions archivées ici depuis le 27 décembre 2026 : premiers résultats à partir du 5 janvier 2027.
 
