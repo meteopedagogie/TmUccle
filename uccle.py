@@ -591,17 +591,16 @@ def image_jours(V, R, aujourdhui):
     bout, y0, y1 = dc[-1], *a.get_ylim()
     pt = .555 * 9 * 72 / (y1 - y0)   # points par degré
     texte = f"{nb(C[bout])} °C"
-    if bout < fin:   # le mois se termine avant la fin du graphique : un point marque la fin de la courbe
+    dn = 0
+    if bout < fin:   # le mois se termine avant la fin du graphique : un point au bout de la courbe, et la valeur dans le titre
         a.plot(x(bout), C[bout], "o", ms=11, color=bleu, mec="white", mew=2, zorder=7)
-        detail = "moyenne du mois"
     else:
-        detail = f"moyenne au {'1er' if fin.day == 1 else fin.day} {abreges[fin.month - 1]}"
-    ecart = (normale(fin) - C[bout]) * pt
-    dn = 0 if ecart > 30 or ecart < -46 else 30 - ecart if ecart > -4 else -46 - ecart   # la normale ne touche pas la moyenne
-    a.annotate(texte, (x(fin), C[bout]), xytext=(20, 0), textcoords="offset points", va="center", fontsize=25, fontweight="bold",
-               color=bleu, annotation_clip=False)
-    a.annotate(detail, (x(fin), C[bout]), xytext=(21, -23), textcoords="offset points", va="center", fontsize=14,
-               color=bleu, annotation_clip=False)
+        ecart = (normale(fin) - C[bout]) * pt
+        dn = 0 if ecart > 30 or ecart < -46 else 30 - ecart if ecart > -4 else -46 - ecart   # la normale ne touche pas la moyenne
+        a.annotate(texte, (x(fin), C[bout]), xytext=(20, 0), textcoords="offset points", va="center", fontsize=25, fontweight="bold",
+                   color=bleu, annotation_clip=False)
+        a.annotate(f"moyenne au {'1er' if fin.day == 1 else fin.day} {abreges[fin.month - 1]}", (x(fin), C[bout]), xytext=(21, -23),
+                   textcoords="offset points", va="center", fontsize=14, color=bleu, annotation_clip=False)
     a.annotate(f"normale : {nb(normale(fin))} °C", (x(fin), normale(fin)), xytext=(21, dn), textcoords="offset points", va="center", fontsize=14,
                color=gris, annotation_clip=False)
     fig.text(.03, .935, "Température moyenne à Uccle, jour après jour", fontsize=26, fontweight="bold", color=noir)
@@ -610,7 +609,8 @@ def image_jours(V, R, aujourdhui):
     jours, m, n = moyenne_a_ce_jour(V, aujourdhui)
     if jours:
         periode = f"Le 1er {MOIS[aujourdhui.month - 1]}" if len(jours) == 1 else f"Du 1er au {jours[-1].day} {MOIS[aujourdhui.month - 1]}"
-        fig.text(.03, .832, f"{periode} : {nb(m)} °C en moyenne (normale : {nb(n)} °C)", fontsize=19, fontweight="bold", color=bleu)
+        fig.text(.03, .832, f"{periode} : {nb(m)} °C en moyenne (normale : {nb(n)} °C)" +
+                 (f". Mois entier, projection : {nb(C[bout])} °C" if bout < fin else ""), fontsize=19, fontweight="bold", color=bleu)
     fig.text(.97, .06, "Source : IRM ; prévisions CEPMMT et DWD, via Open-Meteo", ha="right", fontsize=15, fontweight="bold", color=noir)
     signer(fig, .97, .025, "Réalisation : @MeteoPedagogie", ha="right", fontsize=15, fontweight="bold", color=noir)
     fig.savefig("images/uccle_jours.png")
