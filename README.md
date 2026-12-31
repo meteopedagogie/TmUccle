@@ -74,7 +74,7 @@ Les mêmes modèles européens (IFS et AIFS) sous deux formes : une prévision u
 
 | | Déterministes européens | Ensembles européens |
 |---|---|---|
-| **Projection pour décembre 2026** | 7,16 °C | 7,17 °C |
+| **Projection pour décembre 2026** | 7,16 °C | 7,16 °C |
 | Erreur 1 jour avant | 0,55 °C | **0,50 °C** |
 | Erreur 2 jours avant | 0,69 °C | **0,63 °C** |
 | Erreur 3 jours avant | **0,72 °C** | 0,75 °C |
