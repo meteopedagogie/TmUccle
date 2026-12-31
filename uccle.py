@@ -530,32 +530,35 @@ def image_jours(V, R, aujourdhui):
     plt.rcParams["font.family"] = "Inter"
     noir, gris, rouge = "#1a1a1a", "#666666", "#e34a1c"
     dernier = max(d for d in V if d < aujourdhui)
-    # depuis le 1er du mois, avec toujours au moins 15 jours observés pour situer la tendance
-    debut, fin = min(aujourdhui.replace(day=1), dernier - 14 * JOUR), dernier + 10 * JOUR
+    # toujours depuis le 1er du mois en cours : le mois précédent s'efface dès qu'il est terminé
+    debut, fin = aujourdhui.replace(day=1), dernier + 10 * JOUR
     axe = [debut + i * JOUR for i in range((fin - debut).days + 1)]
     x = lambda d: (d - debut).days
     obs, suite = [d for d in axe if d in V and d <= dernier], [d for d in axe if d > dernier and d in R["ens"]]
     fig = plt.figure(figsize=(16, 9), dpi=120, facecolor="white")
     a = fig.add_axes([.055, .19, .915, .53])
     a.plot([x(d) for d in axe], [normale(d) for d in axe], color="#8a8a8a", lw=2.6, ls=(0, (5, 4)), zorder=2, label="Normale 1991-2020")
-    Y = [V[dernier]] + [R["ens"][d] for d in suite]
-    XS = [x(d) for d in [dernier] + suite]
-    M = [0] + [1.28 * ERREUR[min(max((d - aujourdhui).days, 0), HORIZON)] for d in suite]
+    lien = obs[-1:]   # la projection part de la dernière valeur du mois, s'il y en a une
+    Y = [V[d] for d in lien] + [R["ens"][d] for d in suite]
+    XS = [x(d) for d in lien + suite]
+    M = [0] * len(lien) + [1.28 * ERREUR[min(max((d - aujourdhui).days, 0), HORIZON)] for d in suite]
     a.fill_between(XS, [y - m for y, m in zip(Y, M)], [y + m for y, m in zip(Y, M)], color=rouge, alpha=.13, lw=0, zorder=1, label="Marge d'erreur")
     a.plot(XS, Y, color=rouge, lw=4, marker="o", ms=7, zorder=3, label="Projection à 10 jours")
-    a.plot([x(d) for d in obs], [V[d] for d in obs], color=noir, lw=4, marker="o", ms=7, zorder=4, label="Observé (IRM)")
-    for i, (d, y) in enumerate(zip(suite, Y[1:])):
-        avant, apres = Y[i] - y, (Y[i + 2] - y) if i + 2 < len(Y) else 0
+    if obs:
+        a.plot([x(d) for d in obs], [V[d] for d in obs], color=noir, lw=4, marker="o", ms=7, zorder=4, label="Observé (IRM)")
+    for i, (d, y) in enumerate(zip(suite, Y[len(lien):]), len(lien)):
+        avant, apres = (Y[i - 1] - y) if i else 0, (Y[i + 1] - y) if i + 1 < len(Y) else 0
         dessous = min(avant, apres) > .4 or avant + apres > 3 and min(avant, apres) > -.2   # creux net : chiffre sous le point
         decale = 0 if dessous else 16 if avant > 1.5 and apres < 1 else -16 if apres > 1.5 and avant < 1 else 0   # pente forte : on s'écarte de la ligne
         a.annotate(nb(y), (x(d), y), xytext=(decale, -13 if dessous else 12), textcoords="offset points", ha="center",
                    va="top" if dessous else "bottom", fontsize=15, fontweight="bold", color=rouge, zorder=6,
                    path_effects=[contour.withStroke(linewidth=4, foreground="white")])
     h, l = a.get_legend_handles_labels()
-    ordre = [l.index(t) for t in ("Observé (IRM)", "Projection à 10 jours", "Marge d'erreur", "Normale 1991-2020")]
+    ordre = [l.index(t) for t in ("Observé (IRM)", "Projection à 10 jours", "Marge d'erreur", "Normale 1991-2020") if t in l]
     a.legend([h[i] for i in ordre], [l[i] for i in ordre], loc="lower left", bbox_to_anchor=(-.008, 1.0), ncol=4, frameon=False,
              fontsize=15, handlelength=1.8, columnspacing=1.8)
-    a.axvline(x(dernier) + .5, color="#bbb", lw=1.2, zorder=1)
+    if obs:
+        a.axvline(x(dernier) + .5, color="#bbb", lw=1.2, zorder=1)
     ticks = [d for d in axe if d.day == 1 or (d.day % 5 == 0 and d.day < 30)]
     if debut not in ticks and all((t - debut).days > 1 for t in ticks):
         ticks.insert(0, debut)
@@ -574,7 +577,8 @@ def image_jours(V, R, aujourdhui):
     for z in a.spines.values():
         z.set_visible(False)
     fig.text(.03, .935, "Température moyenne à Uccle, jour après jour", fontsize=26, fontweight="bold", color=noir)
-    fig.text(.03, .892, f"Observations jusqu'au {date_fr(dernier, True)}, puis projection pour les 10 jours suivants", fontsize=16.5, color=gris)
+    fig.text(.03, .892, f"Observations jusqu'au {date_fr(dernier, True)}, puis projection pour les 10 jours suivants" if obs
+             else f"Début du mois : projection du {date_fr(debut)} au {date_fr(fin, True)}", fontsize=16.5, color=gris)
     jours, m, n = moyenne_a_ce_jour(V, aujourdhui)
     if jours:
         periode = f"Le 1er {MOIS[aujourdhui.month - 1]}" if len(jours) == 1 else f"Du 1er au {jours[-1].day} {MOIS[aujourdhui.month - 1]}"
