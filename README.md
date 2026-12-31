@@ -36,9 +36,9 @@ Dernier relevé pris en compte : **31 décembre 2026 à 14 h**, heure belge (5,4
 
 | Modèle | Fin de mois |
 |---|---|
-| Européen IA (AIFS) | 7,17 °C |
+| Européen IA (AIFS) | 7,16 °C |
 | Européen classique (IFS) | 7,15 °C |
-| ICON Global | 7,16 °C |
+| ICON Global | 7,17 °C |
 | Ensemble IA (AIFS) | 7,16 °C |
 | Ensemble classique (IFS) | 7,15 °C |
 | **Projection retenue** | **7,16 °C** |
@@ -47,17 +47,17 @@ Dernier relevé pris en compte : **31 décembre 2026 à 14 h**, heure belge (5,4
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu |
 |---|---|---|---|---|---|---|
-| 31 décembre | 5,2 | 4,8 | 5,0 | 5,1 | 4,8 | **5,0** |
-| 1er janvier | 4,1 | 2,8 | 4,3 | 3,8 | 3,1 | **3,7** |
-| 2 janvier | 3,2 | 2,0 | 2,2 | 3,1 | 2,0 | **2,5** |
-| 3 janvier | 2,5 | 1,3 | 2,3 | 2,4 | 1,3 | **2,0** |
-| 4 janvier | 2,0 | 0,5 | 2,1 | 2,0 | 1,1 | **1,5** |
-| 5 janvier | 4,2 | 1,6 | 5,0 | 3,8 | 2,6 | **3,6** |
-| 6 janvier | 7,6 | 3,9 | 7,4 | 5,6 | 5,0 | **5,9** |
-| 7 janvier | 4,0 | 10,3 | – | 5,9 | 5,0 | **6,3** |
-| 8 janvier | 5,9 | 11,2 | – | 6,8 | 5,2 | **7,3** |
-| 9 janvier | 10,8 | 10,1 | – | 7,2 | 5,6 | **8,4** |
-| 10 janvier | 7,6 | 8,6 | – | 6,0 | 5,0 | **6,8** |
+| 31 décembre | 5,1 | 4,5 | 5,1 | 5,1 | 4,8 | **4,9** |
+| 1er janvier | 4,0 | 2,9 | 4,2 | 3,8 | 3,0 | **3,7** |
+| 2 janvier | 3,2 | 1,8 | 2,6 | 3,1 | 2,0 | **2,5** |
+| 3 janvier | 2,6 | 1,6 | 2,6 | 2,4 | 1,3 | **2,3** |
+| 4 janvier | 1,8 | 0,8 | 1,8 | 2,0 | 0,9 | **1,5** |
+| 5 janvier | 3,5 | 2,4 | 4,7 | 3,8 | 2,4 | **3,5** |
+| 6 janvier | 6,8 | 5,1 | 7,4 | 5,6 | 4,8 | **5,9** |
+| 7 janvier | 3,9 | 10,3 | – | 5,9 | 5,4 | **6,4** |
+| 8 janvier | 2,1 | 11,2 | – | 6,8 | 6,3 | **6,6** |
+| 9 janvier | 3,2 | 10,1 | – | 7,2 | 6,1 | **6,6** |
+| 10 janvier | 1,2 | 8,6 | – | 6,0 | 5,6 | **5,4** |
 
 La journée en cours mélange les heures déjà observées et les heures prévues. Valeur retenue : moyenne des trois modèles jusqu'à 5 jours, des cinq à 6 et 7 jours, puis des quatre versions européennes jusqu'à 10 jours.
 
@@ -81,7 +81,7 @@ Les mêmes modèles européens (IFS et AIFS) sous deux formes : une prévision u
 
 | | Déterministes européens | Ensembles européens |
 |---|---|---|
-| **Projection pour décembre 2026** | 7,16 °C | 7,16 °C |
+| **Projection pour décembre 2026** | 7,15 °C | 7,16 °C |
 | Erreur 1 jour avant | 0,53 °C | **0,49 °C** |
 | Erreur 2 jours avant | 0,67 °C | **0,61 °C** |
 | Erreur 3 jours avant | **0,71 °C** | 0,74 °C |
