@@ -35,35 +35,50 @@ Dernier relevé pris en compte : **1er janvier 2027 à 2 h**, heure belge (4,5 �
 
 ## Prévision des moyennes quotidiennes
 
-| Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | IA de Google (WeatherNext 2) | Retenu |
-|---|---|---|---|---|---|---|---|
-| 1er janvier | 4,0 | 3,0 | 4,2 | 3,6 | 2,9 | 3,7 | **3,7** |
-| 2 janvier | 3,2 | 2,7 | 2,6 | 3,0 | 2,4 | 2,7 | **2,8** |
-| 3 janvier | 2,4 | 1,7 | 2,0 | 2,1 | 1,4 | 2,0 | **2,0** |
-| 4 janvier | 1,9 | 0,7 | 2,0 | 2,0 | 1,0 | 1,8 | **1,6** |
-| 5 janvier | 3,0 | 3,1 | 2,6 | 3,4 | 3,2 | 3,2 | **3,0** |
-| 6 janvier | 8,2 | 8,8 | 7,8 | 7,6 | 7,6 | 7,7 | **8,1** |
-| 7 janvier | 9,2 | 4,3 | 9,3 | 8,0 | 6,0 | 8,8 | **7,6** |
-| 8 janvier | 4,5 | 1,8 | – | 7,2 | 5,0 | 6,9 | **5,1** |
-| 9 janvier | 2,8 | 0,0 | – | 6,3 | 4,5 | 5,6 | **3,8** |
-| 10 janvier | 4,0 | 0,3 | – | 5,5 | 4,7 | 5,2 | **4,0** |
-| 11 janvier | 6,0 | −0,3 | – | 5,9 | 5,2 | 5,4 | **4,5** |
+| Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | IA de Google (WeatherNext 2) | IA allemande (AICON) | Retenu |
+|---|---|---|---|---|---|---|---|---|
+| 1er janvier | 4,0 | 3,0 | 4,2 | 3,6 | 2,9 | 3,7 | 4,4 | **3,9** |
+| 2 janvier | 3,2 | 2,7 | 2,6 | 3,0 | 2,4 | 2,7 | 2,7 | **2,8** |
+| 3 janvier | 2,4 | 1,7 | 2,0 | 2,1 | 1,4 | 2,0 | 2,0 | **2,0** |
+| 4 janvier | 1,9 | 0,7 | 2,0 | 2,0 | 1,0 | 1,8 | 2,3 | **1,8** |
+| 5 janvier | 3,0 | 3,1 | 2,6 | 3,4 | 3,2 | 3,2 | 2,6 | **3,0** |
+| 6 janvier | 8,2 | 8,8 | 7,8 | 7,6 | 7,6 | 7,7 | 6,3 | **8,1** |
+| 7 janvier | 9,2 | 4,3 | 9,3 | 8,0 | 6,0 | 8,8 | 8,4 | **7,6** |
+| 8 janvier | 4,5 | 1,8 | – | 7,2 | 5,0 | 6,9 | – | **5,1** |
+| 9 janvier | 2,8 | 0,0 | – | 6,3 | 4,5 | 5,6 | – | **3,8** |
+| 10 janvier | 4,0 | 0,3 | – | 5,5 | 4,7 | 5,2 | – | **4,0** |
+| 11 janvier | 6,0 | −0,3 | – | 5,9 | 5,2 | 5,4 | – | **4,5** |
 
-La journée en cours mélange les heures déjà observées et les heures prévues. Valeur retenue : jusqu'à 5 jours, moyenne des modèles AIFS, IFS, ICON Global et WeatherNext 2 ; à 6 et 7 jours, les ensembles européens s'y ajoutent ; de 8 à 10 jours, la même moyenne sans ICON Global.
+La journée en cours mélange les heures déjà observées et les heures prévues. Valeur retenue : jusqu'à 5 jours, moyenne des modèles AIFS, IFS, ICON Global et WeatherNext 2 ; à 6 et 7 jours, les ensembles européens s'y ajoutent ; de 8 à 10 jours, la même moyenne sans ICON Global. L'IA allemande AICON, à l'essai, s'ajoute aux échéances où elle est utile (voir plus bas).
 
 ## Quel modèle est le meilleur ? Décembre 2026
 
 Erreur moyenne sur la température moyenne quotidienne, prévisions brutes, 31 jours. En gras, le meilleur.
 
-| Prévision faite | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | IA de Google (WeatherNext 2) | Projection retenue |
-|---|---|---|---|---|---|---|---|
-| 1 jour avant | 0,51 °C | 0,69 °C | 0,61 °C | 0,40 °C | 0,66 °C | **0,39 °C** | 0,47 °C |
-| 2 jours avant | 0,66 °C | 0,84 °C | 0,75 °C | 0,54 °C | 0,85 °C | **0,42 °C** | 0,56 °C |
-| 3 jours avant | 0,70 °C | 0,92 °C | 0,95 °C | 0,64 °C | 0,94 °C | **0,53 °C** | 0,63 °C |
-| 4 jours avant | 0,82 °C | 1,11 °C | 1,04 °C | 0,79 °C | 1,11 °C | **0,73 °C** | 0,82 °C |
-| 5 jours avant | 1,03 °C | 1,45 °C | 1,45 °C | 1,17 °C | 1,43 °C | **0,91 °C** | 1,10 °C |
-| 6 jours avant | **1,22 °C** | 1,94 °C | 1,80 °C | 1,52 °C | 1,75 °C | 1,33 °C | 1,41 °C |
-| 7 jours avant | 1,78 °C | 2,40 °C | – | 1,85 °C | 2,38 °C | **1,77 °C** | 1,95 °C |
+| Prévision faite | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | IA de Google (WeatherNext 2) | IA allemande (AICON) | Projection retenue |
+|---|---|---|---|---|---|---|---|---|
+| 1 jour avant | 0,51 °C | 0,69 °C | 0,61 °C | 0,40 °C | 0,66 °C | **0,39 °C** | 0,46 °C | 0,43 °C |
+| 2 jours avant | 0,66 °C | 0,84 °C | 0,75 °C | 0,54 °C | 0,85 °C | **0,42 °C** | 0,77 °C | 0,54 °C |
+| 3 jours avant | 0,70 °C | 0,92 °C | 0,95 °C | 0,64 °C | 0,94 °C | **0,53 °C** | 0,97 °C | 0,63 °C |
+| 4 jours avant | 0,82 °C | 1,11 °C | 1,04 °C | 0,79 °C | 1,11 °C | **0,73 °C** | 0,98 °C | 0,82 °C |
+| 5 jours avant | 1,03 °C | 1,45 °C | 1,45 °C | 1,17 °C | 1,43 °C | **0,91 °C** | 1,47 °C | 1,10 °C |
+| 6 jours avant | **1,22 °C** | 1,94 °C | 1,80 °C | 1,52 °C | 1,75 °C | 1,33 °C | 1,98 °C | 1,41 °C |
+| 7 jours avant | 1,78 °C | 2,40 °C | – | 1,85 °C | 2,38 °C | **1,77 °C** | – | 1,95 °C |
+
+## L'IA allemande (AICON) à l'essai
+
+Erreur de notre prévision sans elle, puis avec elle, sur les 60 derniers jours connus au plus.
+
+| Prévision faite | Sans AICON | Avec AICON | Jours | Décision |
+|---|---|---|---|---|
+| 1 jour avant | 0,44 °C | 0,43 °C | 55 | **utilisée** |
+| 2 jours avant | 0,54 °C | 0,54 °C | 53 | **utilisée** |
+| 3 jours avant | 0,66 °C | 0,67 °C | 51 | **utilisée** |
+| 4 jours avant | 0,69 °C | 0,72 °C | 49 | écartée pour l'instant |
+| 5 jours avant | 1,11 °C | 1,22 °C | 47 | écartée pour l'instant |
+| 6 jours avant | 1,57 °C | 1,63 °C | 60 | écartée pour l'instant |
+
+La décision est revue chaque jour : à chaque échéance, AICON sort de la prévision si elle la dégrade de plus de 0,02 °C, et y revient dès qu'elle l'améliore.
 
 ## Déterministes ou ensembles ?
 
@@ -95,7 +110,7 @@ De 8 à 10 jours, la comparaison repose sur les prévisions archivées ici depui
 ## Méthode
 
 - **Moyenne du jour :** les 24 moyennes horaires de l'IRM, de 0 h à 24 h en temps universel (1 h à 1 h en heure belge d'hiver, 2 h à 2 h en été). Ce calcul est comparé chaque jour à la valeur publiée ; au-delà de 0,1 °C d'écart, la valeur de l'IRM est retenue et l'écart signalé.
-- **Prévisions :** moyenne des 24 températures horaires de chaque modèle, jusqu'à 10 jours (7 pour ICON Global). Les ensembles européens sont la moyenne de 51 scénarios, WeatherNext 2 de 64. La moitié du biais des 30 derniers jours est corrigée, jusqu'à 5 jours d'échéance.
+- **Prévisions :** moyenne des 24 températures horaires de chaque modèle, jusqu'à 10 jours (7 pour ICON Global et AICON). Les ensembles européens sont la moyenne de 51 scénarios, WeatherNext 2 de 64. La moitié du biais des 30 derniers jours est corrigée, jusqu'à 5 jours d'échéance.
 - **Fourchette :** erreurs passées des prévisions, mesurées d'avril à décembre 2026, puis variabilité naturelle d'Uccle au-delà de 10 jours. Elle est indicative.
 
 ## Fichiers
@@ -105,6 +120,7 @@ De 8 à 10 jours, la comparaison repose sur les prévisions archivées ici depui
 - `donnees/previsions.csv` : prévisions archivées chaque jour
 - `donnees/projections.csv` : projection du mois, jour après jour
 - `donnees/scores.csv` : erreurs des modèles, mois par mois
+- `donnees/apprentissage.csv` : erreurs avec et sans AICON, jour par jour
 - `donnees/mensuel.csv` : mois terminés
 - `donnees/reperes.csv` : années les plus chaudes, pour comparaison
 - `images/uccle_annee_AAAA.png` : graphique de chaque année
