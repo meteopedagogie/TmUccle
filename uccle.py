@@ -29,20 +29,85 @@ MODELES = {"ecmwf_aifs025_single": "Européen IA (AIFS)", "ecmwf_ifs": "Europée
            "icon_global": "ICON Global"}
 ENSEMBLES = {"ecmwf_aifs025_ensemble_mean": "Ensemble IA (AIFS)", "ecmwf_ifs025_ensemble_mean": "Ensemble classique (IFS)"}
 GOOGLE = {"google_weathernext2_ensemble_mean": "IA de Google (WeatherNext 2)"}   # ajouté le 31 décembre 2026, après un test de juin à décembre
-TOUS = {**MODELES, **ENSEMBLES, **GOOGLE}
+# IA allemande (AICON), à l'essai depuis le 31 décembre 2026 : à chaque échéance, elle compte dans la prévision tant qu'elle ne la dégrade pas nettement.
+# Le programme compare chaque jour l'erreur avec et sans elle, sur les 60 derniers jours connus.
+APPRENTI = {"dwd_aicon_global_native": "IA allemande (AICON)"}
+TOUS = {**MODELES, **ENSEMBLES, **GOOGLE, **APPRENTI}
+MEMOIRE, MINIMUM, SEUIL = 60, 30, 0.02   # jours retenus, jours nécessaires pour juger, dégradation (°C) qui fait sortir AICON
+ADMIS = {}                               # {échéance: True ou False}, rempli au démarrage
 HORIZON = 10
 # Comparaison directe des deux familles européennes
 FAMILLES = {"deterministes": ("Déterministes européens", ["ecmwf_ifs", "ecmwf_aifs025_single"]),
             "ensembles": ("Ensembles européens", list(ENSEMBLES))}
 
 
-def recette(k):
-    """Modèles moyennés à k jours d'échéance."""
+def recette_de_base(k):
+    """Modèles moyennés à k jours d'échéance, sans AICON."""
     if k <= 5:
         return [*MODELES, *GOOGLE]
     if k <= 7:
-        return list(TOUS)
-    return [m for m in TOUS if m != "icon_global"]
+        return [*MODELES, *ENSEMBLES, *GOOGLE]
+    return [m for m in (*MODELES, *ENSEMBLES, *GOOGLE) if m != "icon_global"]
+
+
+def recette(k):
+    """Modèles moyennés à k jours d'échéance, AICON comprise là où elle est admise."""
+    return recette_de_base(k) + (list(APPRENTI) if k <= 7 and ADMIS.get(min(max(k, 1), 6), True) else [])
+
+
+def juger(lignes):
+    """{échéance: (jours, erreur sans AICON, erreur avec, admise)} ; rejoue l'historique pour garder la même décision près du seuil."""
+    bilan = {}
+    for k in range(1, 7):
+        E, admise = sorted((l["jour"], float(l["sans"]), float(l["avec"])) for l in lignes if int(l["echeance"]) == k), True
+        for i in range(MINIMUM, len(E) + 1):
+            q = E[max(0, i - MEMOIRE):i]
+            gain = moyenne([x[1] for x in q]) - moyenne([x[2] for x in q])
+            admise = gain >= -SEUIL if admise else gain > 0
+        q = E[-MEMOIRE:]
+        if q:
+            bilan[k] = (len(q), moyenne([x[1] for x in q]), moyenne([x[2] for x in q]), admise)
+            ADMIS[k] = admise
+    return bilan
+
+
+def apprendre(P, V, part, echeance_biais, prolonge):
+    """Ajoute à donnees/apprentissage.csv l'erreur des derniers jours connus, avec et sans AICON, après correction du biais."""
+    lignes = {(l["jour"], int(l["echeance"])): l for l in lire_csv("donnees/apprentissage.csv")}
+    for k in range(1, 7):
+        base = recette_de_base(k)
+        for d in sorted(V)[-8:]:
+            if (d.isoformat(), k) in lignes:
+                continue
+            x = {}
+            for m in [*base, *APPRENTI]:
+                S, kb = P.get(m, {}).get(k, {}), min(k, echeance_biais)
+                B, c = P.get(m, {}).get(kb, {}), 0.0
+                if k <= echeance_biais or prolonge:
+                    e = [B[j] - V[j] for j in (d - i * JOUR for i in range(k + 1, k + 31)) if j in B and j in V]
+                    if len(e) < 15:
+                        continue
+                    c = part * moyenne(e)
+                if d in S:
+                    x[m] = S[d] - c
+            if len(x) == len(base) + len(APPRENTI):
+                lignes[d.isoformat(), k] = {"jour": d.isoformat(), "echeance": k, "sans": round(abs(moyenne([x[m] for m in base]) - V[d]), 2),
+                                            "avec": round(abs(moyenne(list(x.values())) - V[d]), 2)}
+    ecrire_csv("donnees/apprentissage.csv", ["jour", "echeance", "sans", "avec"], [lignes[c] for c in sorted(lignes)])
+
+
+def section_apprentissage(nb):
+    """Tableau de l'essai d'AICON, pour la page d'accueil."""
+    bilan = juger(lire_csv("donnees/apprentissage.csv"))
+    if not bilan:
+        return []
+    L = ["## L'IA allemande (AICON) à l'essai", "",
+         f"Erreur de notre prévision sans elle, puis avec elle, sur les {MEMOIRE} derniers jours connus au plus.", "",
+         "| Prévision faite | Sans AICON | Avec AICON | Jours | Décision |", "|---|---|---|---|---|"]
+    decision = {True: "**utilisée**", False: "écartée pour l'instant"}
+    L += [f"| {k} jour{'s' * (k > 1)} avant | {nb(a, 2)} °C | {nb(b, 2)} °C | {n} | {decision[ok]} |"
+          for k, (n, a, b, ok) in bilan.items()]
+    return L + ["", "La décision est revue chaque jour : à chaque échéance, AICON sort de la prévision si elle la dégrade de plus de 0,02 °C, et y revient dès qu'elle l'améliore.", ""]
 
 
 # Normales mensuelles 1991-2020 (IRM)
@@ -146,7 +211,7 @@ def moyennes_quotidiennes(debut, fin=None):
 def previsions():
     """{modèle: {instant UTC: température}}, des 3 derniers jours aux 10 prochains."""
     sortie = {}
-    for url, liste in ((PREV, MODELES), (ENSEMBLE, ENSEMBLES), (ENSEMBLE, GOOGLE)):
+    for url, liste in ((PREV, MODELES), (ENSEMBLE, ENSEMBLES), (ENSEMBLE, GOOGLE), (PREV, APPRENTI)):
         try:
             h = telecharger(url, {**POINT, "hourly": "temperature_2m", "models": ",".join(liste),
                                   "past_days": 3, "forecast_days": HORIZON + 1}).json()["hourly"]
@@ -200,7 +265,7 @@ def anciennes_previsions():
             h = telecharger(ANCIENS, {**POINT, "hourly": ",".join(noms), "models": m, "past_days": 40,
                                       "forecast_days": 1}).json()["hourly"]
         except (requests.RequestException, KeyError, ValueError) as e:
-            if m not in GOOGLE:
+            if m not in GOOGLE and m not in APPRENTI:
                 raise
             print("Anciennes prévisions indisponibles :", TOUS[m], e)
             h = {"time": []}
@@ -826,7 +891,7 @@ def readme(V, J, R, H, scores, alertes, aujourdhui, B):
         d = aujourdhui + k * JOUR
         L.append(f"| {date_fr(d)} | " + " | ".join(nb(J.get(m, {}).get(d)) for m in TOUS) + f" | **{nb(R['ens'].get(d))}** |")
     L += ["", "La journée en cours mélange les heures déjà observées et les heures prévues. Valeur retenue : jusqu'à 5 jours, moyenne des modèles AIFS, IFS, ICON Global et WeatherNext 2 ; "
-          "à 6 et 7 jours, les ensembles européens s'y ajoutent ; de 8 à 10 jours, la même moyenne sans ICON Global.", ""]
+          "à 6 et 7 jours, les ensembles européens s'y ajoutent ; de 8 à 10 jours, la même moyenne sans ICON Global. L'IA allemande AICON, à l'essai, s'ajoute aux échéances où elle est utile (voir plus bas).", ""]
     mm = sorted({r["mois"] for r in scores})
     if mm:
         a, m = map(int, mm[-1].split("-"))
@@ -847,6 +912,7 @@ def readme(V, J, R, H, scores, alertes, aujourdhui, B):
                 L.append(f"| {ligne(k)} | " + " | ".join(
                     "–" if q not in E else f"**{nb(E[q], 2)} °C**" if E[q] == min(E.values()) else f"{nb(E[q], 2)} °C" for q in noms) + " |")
         L.append("")
+        L += section_apprentissage(nb)
         L += ["## Déterministes ou ensembles ?", "",
               "Les mêmes modèles européens (IFS et AIFS) sous deux formes : une prévision unique, ou la moyenne de 51 scénarios.", "",
               "| | " + " | ".join(t for t, _ in FAMILLES.values()) + " |", "|---|---|---|",]
@@ -869,13 +935,13 @@ def readme(V, J, R, H, scores, alertes, aujourdhui, B):
     L += ["## Méthode", "",
           "- **Moyenne du jour :** les 24 moyennes horaires de l'IRM, de 0 h à 24 h en temps universel (1 h à 1 h en heure belge d'hiver, 2 h à 2 h en été). "
           "Ce calcul est comparé chaque jour à la valeur publiée ; au-delà de 0,1 °C d'écart, la valeur de l'IRM est retenue et l'écart signalé.",
-          "- **Prévisions :** moyenne des 24 températures horaires de chaque modèle, jusqu'à 10 jours (7 pour ICON Global). "
+          "- **Prévisions :** moyenne des 24 températures horaires de chaque modèle, jusqu'à 10 jours (7 pour ICON Global et AICON). "
           "Les ensembles européens sont la moyenne de 51 scénarios, WeatherNext 2 de 64. La moitié du biais des 30 derniers jours est corrigée, jusqu'à 5 jours d'échéance.",
           "- **Fourchette :** erreurs passées des prévisions, mesurées d'avril à décembre 2026, puis variabilité naturelle d'Uccle au-delà de 10 jours. Elle est indicative.", "",
           "## Fichiers", "",
           "- `donnees/journalier.csv` : moyennes quotidiennes, calculées et publiées", "- `donnees/horaires_AAAA.csv` : relevés horaires",
           "- `donnees/previsions.csv` : prévisions archivées chaque jour", "- `donnees/projections.csv` : projection du mois, jour après jour",
-          "- `donnees/scores.csv` : erreurs des modèles, mois par mois", "- `donnees/mensuel.csv` : mois terminés", "- `donnees/reperes.csv` : années les plus chaudes, pour comparaison", "- `images/uccle_annee_AAAA.png` : graphique de chaque année", "",
+          "- `donnees/scores.csv` : erreurs des modèles, mois par mois", "- `donnees/apprentissage.csv` : erreurs avec et sans AICON, jour par jour", "- `donnees/mensuel.csv` : mois terminés", "- `donnees/reperes.csv` : années les plus chaudes, pour comparaison", "- `images/uccle_annee_AAAA.png` : graphique de chaque année", "",
           "Sources : [IRM](https://opendata.meteo.be) (CC BY 4.0) ; CEPMMT, DWD et Google (WeatherNext 2) via [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Police : Inter (licence OFL).", "",
           "Réalisation : @MeteoPedagogie <img src='logo/logo-meteo-pedagogie.png' alt='Logo Météo Pédagogie' height='28' align='absmiddle'>"]
     with open("README.md", "w", encoding="utf-8") as f:
@@ -929,10 +995,15 @@ def principal(tout=False, maintenant=None):
         if d >= aujourdhui - 7 * JOUR and r["ecart"] != "" and abs(float(r["ecart"])) > TOLERANCE:
             alertes.append(f"{nb(abs(float(r['ecart'])), 2)} °C d'écart avec l'IRM le {date_fr(d)}")
 
+    juger(lire_csv("donnees/apprentissage.csv"))
+
     # 3. Une fois par jour : scores des modèles, mois terminés
     if quotidien:
         try:
-            etat["biais"], neufs = calcul_scores(anciennes_previsions(), V)
+            A = anciennes_previsions()
+            apprendre(A, V, PART_BIAIS, ECHEANCE_BIAIS, False)
+            juger(lire_csv("donnees/apprentissage.csv"))
+            etat["biais"], neufs = calcul_scores(A, V)
             faits = {r["mois"] for r in neufs}
             ecrire_csv("donnees/scores.csv", ["mois", "modele", "echeance", "jours", "biais", "erreur"],
                        sorted([r for r in lire_csv("donnees/scores.csv") if r["mois"] not in faits] + neufs,
