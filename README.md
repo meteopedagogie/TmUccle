@@ -1,10 +1,10 @@
 # Température moyenne à Uccle : janvier 2027
 
-Dernier relevé pris en compte : **1er janvier 2027 à 5 h**, heure belge (3,7 °C en moyenne sur l'heure écoulée).
+Dernier relevé pris en compte : **1er janvier 2027 à 6 h**, heure belge (3,7 °C en moyenne sur l'heure écoulée).
 
 | | Température moyenne |
 |---|---|
-| Journée du 1er janvier, provisoire (4 h sur 24) | 4,0 °C |
+| Journée du 1er janvier, provisoire (5 h sur 24) | 4,0 °C |
 | Normale du mois entier (1991-2020) | 3,7 °C |
 
 *La moyenne finale du mois sera projetée à partir du 21 janvier, quand les prévisions à 10 jours couvriront toute la fin du mois.*
@@ -37,17 +37,17 @@ Dernier relevé pris en compte : **1er janvier 2027 à 5 h**, heure belge (3,7 �
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | IA de Google (WeatherNext 2) | IA allemande (AICON) | Retenu |
 |---|---|---|---|---|---|---|---|---|
-| 1er janvier | 3,9 | 3,2 | 4,1 | 3,6 | 3,1 | 3,7 | 4,4 | **3,9** |
-| 2 janvier | 3,2 | 2,7 | 2,6 | 3,0 | 2,4 | 2,7 | 2,7 | **2,8** |
-| 3 janvier | 2,4 | 1,7 | 2,0 | 2,1 | 1,4 | 2,0 | 2,0 | **2,0** |
-| 4 janvier | 1,9 | 0,7 | 2,0 | 2,0 | 1,0 | 1,8 | 2,3 | **1,8** |
-| 5 janvier | 3,0 | 3,1 | 2,6 | 3,4 | 3,2 | 3,2 | 2,6 | **3,0** |
-| 6 janvier | 8,2 | 8,8 | 7,8 | 7,6 | 7,6 | 7,7 | 6,3 | **8,1** |
-| 7 janvier | 9,2 | 4,3 | 9,3 | 8,0 | 6,0 | 8,8 | 8,4 | **7,6** |
-| 8 janvier | 4,5 | 1,8 | – | 7,2 | 5,0 | 6,9 | – | **5,1** |
-| 9 janvier | 2,8 | 0,0 | – | 6,3 | 4,5 | 5,6 | – | **3,8** |
+| 1er janvier | 3,9 | 3,3 | 4,1 | 3,3 | 3,3 | 3,8 | 4,4 | **3,9** |
+| 2 janvier | 3,2 | 2,7 | 2,6 | 3,1 | 2,4 | 2,7 | 2,8 | **2,8** |
+| 3 janvier | 2,4 | 1,7 | 2,0 | 2,2 | 1,6 | 2,0 | 1,8 | **2,0** |
+| 4 janvier | 1,9 | 0,7 | 2,0 | 1,8 | 1,3 | 1,8 | 2,7 | **1,8** |
+| 5 janvier | 3,0 | 3,1 | 2,6 | 3,0 | 2,5 | 3,2 | 2,7 | **3,0** |
+| 6 janvier | 8,2 | 8,8 | 7,8 | 7,8 | 7,6 | 7,7 | 7,9 | **8,1** |
+| 7 janvier | 9,2 | 4,3 | 9,3 | 7,6 | 6,0 | 8,8 | 11,2 | **7,5** |
+| 8 janvier | 4,5 | 1,8 | – | 6,8 | 5,0 | 6,9 | – | **5,0** |
+| 9 janvier | 2,8 | 0,0 | – | 5,9 | 4,5 | 5,6 | – | **3,8** |
 | 10 janvier | 4,0 | 0,3 | – | 5,5 | 4,7 | 5,2 | – | **4,0** |
-| 11 janvier | 6,0 | −0,3 | – | 5,9 | 5,2 | 5,4 | – | **4,5** |
+| 11 janvier | 6,0 | −0,3 | – | 5,6 | 5,2 | 5,4 | – | **4,4** |
 
 La journée en cours mélange les heures déjà observées et les heures prévues. Valeur retenue : jusqu'à 5 jours, moyenne des modèles AIFS, IFS, ICON Global et WeatherNext 2 ; à 6 et 7 jours, les ensembles européens s'y ajoutent ; de 8 à 10 jours, la même moyenne sans ICON Global. L'IA allemande AICON, à l'essai, s'ajoute aux échéances où elle est utile (voir plus bas).
 
