@@ -28,7 +28,8 @@ POINT = {"latitude": 50.798, "longitude": 4.359, "timezone": "GMT"}
 MODELES = {"ecmwf_aifs025_single": "Européen IA (AIFS)", "ecmwf_ifs": "Européen classique (IFS)",
            "icon_global": "ICON Global"}
 ENSEMBLES = {"ecmwf_aifs025_ensemble_mean": "Ensemble IA (AIFS)", "ecmwf_ifs025_ensemble_mean": "Ensemble classique (IFS)"}
-TOUS = {**MODELES, **ENSEMBLES}
+GOOGLE = {"google_weathernext2_ensemble_mean": "IA de Google (WeatherNext 2)"}   # ajouté le 31 décembre 2026, après un test de juin à décembre
+TOUS = {**MODELES, **ENSEMBLES, **GOOGLE}
 HORIZON = 10
 # Comparaison directe des deux familles européennes
 FAMILLES = {"deterministes": ("Déterministes européens", ["ecmwf_ifs", "ecmwf_aifs025_single"]),
@@ -38,7 +39,7 @@ FAMILLES = {"deterministes": ("Déterministes européens", ["ecmwf_ifs", "ecmwf_
 def recette(k):
     """Modèles moyennés à k jours d'échéance."""
     if k <= 5:
-        return list(MODELES)
+        return [*MODELES, *GOOGLE]
     if k <= 7:
         return list(TOUS)
     return [m for m in TOUS if m != "icon_global"]
@@ -145,18 +146,18 @@ def moyennes_quotidiennes(debut, fin=None):
 def previsions():
     """{modèle: {instant UTC: température}}, des 3 derniers jours aux 10 prochains."""
     sortie = {}
-    for url, liste in ((PREV, MODELES), (ENSEMBLE, ENSEMBLES)):
+    for url, liste in ((PREV, MODELES), (ENSEMBLE, ENSEMBLES), (ENSEMBLE, GOOGLE)):
         try:
             h = telecharger(url, {**POINT, "hourly": "temperature_2m", "models": ",".join(liste),
                                   "past_days": 3, "forecast_days": HORIZON + 1}).json()["hourly"]
         except (requests.RequestException, KeyError, ValueError) as e:
             if liste is MODELES:
                 raise
-            print("Ensembles indisponibles :", e)
+            print("Indisponible :", ", ".join(liste.values()), e)
             continue
         T = [dt.datetime.fromisoformat(t).replace(tzinfo=UTC) for t in h["time"]]
         for m in liste:
-            sortie[m] = {t: v for t, v in zip(T, h[f"temperature_2m_{m}"]) if v is not None}
+            sortie[m] = {t: v for t, v in zip(T, h.get(f"temperature_2m_{m}", h.get("temperature_2m", []))) if v is not None}
     return sortie
 
 
@@ -195,8 +196,14 @@ def anciennes_previsions():
     noms = ["temperature_2m"] + [f"temperature_2m_previous_day{k}" for k in range(1, 8)]
     sortie = {}
     for m in TOUS:
-        h = telecharger(ANCIENS, {**POINT, "hourly": ",".join(noms), "models": m, "past_days": 40,
-                                  "forecast_days": 1}).json()["hourly"]
+        try:
+            h = telecharger(ANCIENS, {**POINT, "hourly": ",".join(noms), "models": m, "past_days": 40,
+                                      "forecast_days": 1}).json()["hourly"]
+        except (requests.RequestException, KeyError, ValueError) as e:
+            if m not in GOOGLE:
+                raise
+            print("Anciennes prévisions indisponibles :", TOUS[m], e)
+            h = {"time": []}
         sortie[m] = {}
         for k, nom in enumerate(noms):
             sortie[m][k] = {}
@@ -505,7 +512,7 @@ def image(V, J, R, aujourdhui, fichier="images/uccle.png"):
     else:
         sous = f"Début du mois : projection à 10 jours, au {date_fr(aujourdhui, True)}"
     fig.text(.03, .892, sous, fontsize=16.5, color=gris)
-    fig.text(.97, .06, "Source : IRM" if R["fini"] else "Source : IRM ; prévisions CEPMMT et DWD, via Open-Meteo", ha="right", fontsize=15, fontweight="bold", color=noir)
+    fig.text(.97, .06, "Source : IRM" if R["fini"] else "Source : IRM ; prévisions CEPMMT, DWD et Google, via Open-Meteo", ha="right", fontsize=15, fontweight="bold", color=noir)
     signer(fig, .97, .025, "Réalisation : @MeteoPedagogie", ha="right", fontsize=15, fontweight="bold", color=noir)
     fig.savefig(fichier)
     plt.close(fig)
@@ -611,7 +618,7 @@ def image_jours(V, R, aujourdhui):
         periode = f"Le 1er {MOIS[aujourdhui.month - 1]}" if len(jours) == 1 else f"Du 1er au {jours[-1].day} {MOIS[aujourdhui.month - 1]}"
         fig.text(.03, .832, f"{periode} : {nb(m)} °C en moyenne (normale : {nb(n)} °C)" +
                  (f". Mois entier, projection : {nb(C[bout])} °C" if bout < fin else ""), fontsize=19, fontweight="bold", color=bleu)
-    fig.text(.97, .06, "Source : IRM ; prévisions CEPMMT et DWD, via Open-Meteo", ha="right", fontsize=15, fontweight="bold", color=noir)
+    fig.text(.97, .06, "Source : IRM ; prévisions CEPMMT, DWD et Google, via Open-Meteo", ha="right", fontsize=15, fontweight="bold", color=noir)
     signer(fig, .97, .025, "Réalisation : @MeteoPedagogie", ha="right", fontsize=15, fontweight="bold", color=noir)
     fig.savefig("images/uccle_jours.png")
     plt.close(fig)
@@ -751,7 +758,7 @@ def image_annee(B, reperes):
     else:
         sous = "Le graphique se construira jour après jour"
     fig.text(.03, .892, sous, fontsize=16.5, color=gris)
-    source = "Source : IRM ; prévisions CEPMMT et DWD, via Open-Meteo" if P else "Source : IRM"
+    source = "Source : IRM ; prévisions CEPMMT, DWD et Google, via Open-Meteo" if P else "Source : IRM"
     fig.text(.97, .06, source, ha="right", fontsize=15, fontweight="bold", color=noir)
     signer(fig, .97, .025, "Réalisation : @MeteoPedagogie", ha="right", fontsize=15, fontweight="bold", color=noir)
     fig.savefig(f"images/uccle_annee_{an}.png")
@@ -814,12 +821,12 @@ def readme(V, J, R, H, scores, alertes, aujourdhui, B):
         L += ["## Projection du mois par modèle", "", "| Modèle | Fin de mois |", "|---|---|"]
         L += [f"| {nom} | {nb(R['par'][m], 2)} °C |" for m, nom in TOUS.items() if m in R["par"]]
         L += [f"| **Projection retenue** | **{nb(R['centre'], 2)} °C** |", ""]
-    L += ["## Prévision des moyennes quotidiennes", "", "| Jour | " + " | ".join(TOUS.values()) + " | Retenu |", "|---|" + "---|" * 6]
+    L += ["## Prévision des moyennes quotidiennes", "", "| Jour | " + " | ".join(TOUS.values()) + " | Retenu |", "|---|" + "---|" * (len(TOUS) + 1)]
     for k in range(HORIZON + 1):
         d = aujourdhui + k * JOUR
         L.append(f"| {date_fr(d)} | " + " | ".join(nb(J.get(m, {}).get(d)) for m in TOUS) + f" | **{nb(R['ens'].get(d))}** |")
-    L += ["", "La journée en cours mélange les heures déjà observées et les heures prévues. Valeur retenue : moyenne des trois modèles jusqu'à 5 jours, "
-          "des cinq à 6 et 7 jours, puis des quatre versions européennes jusqu'à 10 jours.", ""]
+    L += ["", "La journée en cours mélange les heures déjà observées et les heures prévues. Valeur retenue : jusqu'à 5 jours, moyenne des modèles AIFS, IFS, ICON Global et WeatherNext 2 ; "
+          "à 6 et 7 jours, les ensembles européens s'y ajoutent ; de 8 à 10 jours, la même moyenne sans ICON Global.", ""]
     mm = sorted({r["mois"] for r in scores})
     if mm:
         a, m = map(int, mm[-1].split("-"))
@@ -833,7 +840,7 @@ def readme(V, J, R, H, scores, alertes, aujourdhui, B):
 
         L += [f"## Quel modèle est le meilleur ? {MOIS[m - 1].capitalize()} {a}", "",
               f"Erreur moyenne sur la température moyenne quotidienne, prévisions brutes, {n} jour{'s' * (n > 1)}. En gras, le meilleur.", "",
-              "| Prévision faite | " + " | ".join(noms.values()) + " |", "|---|" + "---|" * 6]
+              "| Prévision faite | " + " | ".join(noms.values()) + " |", "|---|" + "---|" * len(noms)]
         for k in range(1, HORIZON + 1):
             E = {q: float(S[q, k]["erreur"]) for q in noms if (q, k) in S}
             if E:
@@ -863,13 +870,13 @@ def readme(V, J, R, H, scores, alertes, aujourdhui, B):
           "- **Moyenne du jour :** les 24 moyennes horaires de l'IRM, de 0 h à 24 h en temps universel (1 h à 1 h en heure belge d'hiver, 2 h à 2 h en été). "
           "Ce calcul est comparé chaque jour à la valeur publiée ; au-delà de 0,1 °C d'écart, la valeur de l'IRM est retenue et l'écart signalé.",
           "- **Prévisions :** moyenne des 24 températures horaires de chaque modèle, jusqu'à 10 jours (7 pour ICON Global). "
-          "Les ensembles sont la moyenne de 51 scénarios. La moitié du biais des 30 derniers jours est corrigée, jusqu'à 5 jours d'échéance.",
+          "Les ensembles européens sont la moyenne de 51 scénarios, WeatherNext 2 de 64. La moitié du biais des 30 derniers jours est corrigée, jusqu'à 5 jours d'échéance.",
           "- **Fourchette :** erreurs passées des prévisions, mesurées d'avril à décembre 2026, puis variabilité naturelle d'Uccle au-delà de 10 jours. Elle est indicative.", "",
           "## Fichiers", "",
           "- `donnees/journalier.csv` : moyennes quotidiennes, calculées et publiées", "- `donnees/horaires_AAAA.csv` : relevés horaires",
           "- `donnees/previsions.csv` : prévisions archivées chaque jour", "- `donnees/projections.csv` : projection du mois, jour après jour",
           "- `donnees/scores.csv` : erreurs des modèles, mois par mois", "- `donnees/mensuel.csv` : mois terminés", "- `donnees/reperes.csv` : années les plus chaudes, pour comparaison", "- `images/uccle_annee_AAAA.png` : graphique de chaque année", "",
-          "Sources : [IRM](https://opendata.meteo.be) (CC BY 4.0) ; CEPMMT et DWD via [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Police : Inter (licence OFL).", "",
+          "Sources : [IRM](https://opendata.meteo.be) (CC BY 4.0) ; CEPMMT, DWD et Google (WeatherNext 2) via [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Police : Inter (licence OFL).", "",
           "Réalisation : @MeteoPedagogie <img src='logo/logo-meteo-pedagogie.png' alt='Logo Météo Pédagogie' height='28' align='absmiddle'>"]
     with open("README.md", "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")
