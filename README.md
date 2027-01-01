@@ -19,6 +19,10 @@ Dernier relevé pris en compte : **1er janvier 2027 à 2 h**, heure belge (4,5 �
 
 *Images refaites une fois par jour ; chiffres actualisés chaque heure.*
 
+### Bilan de décembre 2026
+
+![Bilan du mois](images/uccle_2026-12.png)
+
 ## Année 2027
 
 ![Année 2027 à Uccle](images/uccle_annee_2027.png)
@@ -31,35 +35,35 @@ Dernier relevé pris en compte : **1er janvier 2027 à 2 h**, heure belge (4,5 �
 
 ## Prévision des moyennes quotidiennes
 
-| Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu |
-|---|---|---|---|---|---|---|
-| 1er janvier | 4,2 | 3,0 | 4,2 | 3,6 | 2,9 | **3,8** |
-| 2 janvier | 3,2 | 2,5 | 2,6 | 3,0 | 2,4 | **2,8** |
-| 3 janvier | 2,3 | 1,7 | 2,0 | 2,1 | 1,3 | **2,0** |
-| 4 janvier | 1,8 | 1,3 | 2,0 | 2,0 | 1,0 | **1,7** |
-| 5 janvier | 3,2 | 2,7 | 2,6 | 3,4 | 3,2 | **2,8** |
-| 6 janvier | 7,5 | 7,5 | 7,8 | 7,6 | 7,6 | **7,6** |
-| 7 janvier | 9,1 | 4,3 | 9,3 | 8,0 | 6,0 | **7,4** |
-| 8 janvier | 4,9 | 1,8 | – | 7,2 | 5,0 | **4,7** |
-| 9 janvier | 2,0 | 0,0 | – | 6,3 | 4,5 | **3,2** |
-| 10 janvier | 1,4 | 0,3 | – | 5,5 | 4,7 | **3,0** |
-| 11 janvier | – | – | – | – | – | **–** |
+| Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | IA de Google (WeatherNext 2) | Retenu |
+|---|---|---|---|---|---|---|---|
+| 1er janvier | 4,0 | 3,0 | 4,2 | 3,6 | 2,9 | 3,7 | **3,7** |
+| 2 janvier | 3,2 | 2,7 | 2,6 | 3,0 | 2,4 | 2,7 | **2,8** |
+| 3 janvier | 2,4 | 1,7 | 2,0 | 2,1 | 1,4 | 2,0 | **2,0** |
+| 4 janvier | 1,9 | 0,7 | 2,0 | 2,0 | 1,0 | 1,8 | **1,6** |
+| 5 janvier | 3,0 | 3,1 | 2,6 | 3,4 | 3,2 | 3,2 | **3,0** |
+| 6 janvier | 8,2 | 8,8 | 7,8 | 7,6 | 7,6 | 7,7 | **8,1** |
+| 7 janvier | 9,2 | 4,3 | 9,3 | 8,0 | 6,0 | 8,8 | **7,6** |
+| 8 janvier | 4,5 | 1,8 | – | 7,2 | 5,0 | 6,9 | **5,1** |
+| 9 janvier | 2,8 | 0,0 | – | 6,3 | 4,5 | 5,6 | **3,8** |
+| 10 janvier | 4,0 | 0,3 | – | 5,5 | 4,7 | 5,2 | **4,0** |
+| 11 janvier | 6,0 | −0,3 | – | 5,9 | 5,2 | 5,4 | **4,5** |
 
-La journée en cours mélange les heures déjà observées et les heures prévues. Valeur retenue : moyenne des trois modèles jusqu'à 5 jours, des cinq à 6 et 7 jours, puis des quatre versions européennes jusqu'à 10 jours.
+La journée en cours mélange les heures déjà observées et les heures prévues. Valeur retenue : jusqu'à 5 jours, moyenne des modèles AIFS, IFS, ICON Global et WeatherNext 2 ; à 6 et 7 jours, les ensembles européens s'y ajoutent ; de 8 à 10 jours, la même moyenne sans ICON Global.
 
 ## Quel modèle est le meilleur ? Décembre 2026
 
-Erreur moyenne sur la température moyenne quotidienne, prévisions brutes, 30 jours. En gras, le meilleur.
+Erreur moyenne sur la température moyenne quotidienne, prévisions brutes, 31 jours. En gras, le meilleur.
 
-| Prévision faite | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Projection retenue |
-|---|---|---|---|---|---|---|
-| 1 jour avant | 0,52 °C | 0,69 °C | 0,63 °C | **0,40 °C** | 0,66 °C | 0,54 °C |
-| 2 jours avant | 0,68 °C | 0,86 °C | 0,76 °C | **0,55 °C** | 0,85 °C | 0,65 °C |
-| 3 jours avant | 0,72 °C | 0,93 °C | 0,97 °C | **0,66 °C** | 0,95 °C | 0,69 °C |
-| 4 jours avant | 0,84 °C | 1,13 °C | 1,07 °C | **0,81 °C** | 1,12 °C | 0,89 °C |
-| 5 jours avant | **1,04 °C** | 1,47 °C | 1,47 °C | 1,20 °C | 1,44 °C | 1,22 °C |
-| 6 jours avant | **1,25 °C** | 1,94 °C | 1,82 °C | 1,55 °C | 1,75 °C | 1,47 °C |
-| 7 jours avant | **1,80 °C** | 2,43 °C | – | 1,88 °C | 2,40 °C | 2,03 °C |
+| Prévision faite | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | IA de Google (WeatherNext 2) | Projection retenue |
+|---|---|---|---|---|---|---|---|
+| 1 jour avant | 0,51 °C | 0,69 °C | 0,61 °C | 0,40 °C | 0,66 °C | **0,39 °C** | 0,47 °C |
+| 2 jours avant | 0,66 °C | 0,84 °C | 0,75 °C | 0,54 °C | 0,85 °C | **0,42 °C** | 0,56 °C |
+| 3 jours avant | 0,70 °C | 0,92 °C | 0,95 °C | 0,64 °C | 0,94 °C | **0,53 °C** | 0,63 °C |
+| 4 jours avant | 0,82 °C | 1,11 °C | 1,04 °C | 0,79 °C | 1,11 °C | **0,73 °C** | 0,82 °C |
+| 5 jours avant | 1,03 °C | 1,45 °C | 1,45 °C | 1,17 °C | 1,43 °C | **0,91 °C** | 1,10 °C |
+| 6 jours avant | **1,22 °C** | 1,94 °C | 1,80 °C | 1,52 °C | 1,75 °C | 1,33 °C | 1,41 °C |
+| 7 jours avant | 1,78 °C | 2,40 °C | – | 1,85 °C | 2,38 °C | **1,77 °C** | 1,95 °C |
 
 ## Déterministes ou ensembles ?
 
@@ -67,13 +71,13 @@ Les mêmes modèles européens (IFS et AIFS) sous deux formes : une prévision u
 
 | | Déterministes européens | Ensembles européens |
 |---|---|---|
-| Erreur 1 jour avant | 0,53 °C | **0,49 °C** |
-| Erreur 2 jours avant | 0,67 °C | **0,61 °C** |
-| Erreur 3 jours avant | **0,71 °C** | 0,74 °C |
-| Erreur 4 jours avant | **0,83 °C** | 0,94 °C |
-| Erreur 5 jours avant | **1,16 °C** | 1,28 °C |
-| Erreur 6 jours avant | **1,47 °C** | 1,60 °C |
-| Erreur 7 jours avant | **1,97 °C** | 2,13 °C |
+| Erreur 1 jour avant | 0,52 °C | **0,48 °C** |
+| Erreur 2 jours avant | 0,66 °C | **0,60 °C** |
+| Erreur 3 jours avant | **0,69 °C** | 0,72 °C |
+| Erreur 4 jours avant | **0,82 °C** | 0,93 °C |
+| Erreur 5 jours avant | **1,15 °C** | 1,26 °C |
+| Erreur 6 jours avant | **1,46 °C** | 1,59 °C |
+| Erreur 7 jours avant | **1,95 °C** | 2,11 °C |
 
 De 8 à 10 jours, la comparaison repose sur les prévisions archivées ici depuis le 27 décembre 2026 : premiers résultats à partir du 5 janvier 2027.
 
@@ -81,17 +85,17 @@ De 8 à 10 jours, la comparaison repose sur les prévisions archivées ici depui
 
 | Mois | Moyenne | Normale | Écart |
 |---|---|---|---|
+| décembre 2026 | 7,16 °C | 4,3 °C | +2,9 °C |
 | novembre 2026 | 4,82 °C | 7,2 °C | −2,4 °C |
 | octobre 2026 | 12,25 °C | 11,3 °C | +0,9 °C |
 | septembre 2026 | 17,38 °C | 15,2 °C | +2,2 °C |
 | août 2026 | 20,24 °C | 18,4 °C | +1,8 °C |
 | juillet 2026 | 20,87 °C | 18,7 °C | +2,2 °C |
-| juin 2026 | 19,81 °C | 16,7 °C | +3,1 °C |
 
 ## Méthode
 
 - **Moyenne du jour :** les 24 moyennes horaires de l'IRM, de 0 h à 24 h en temps universel (1 h à 1 h en heure belge d'hiver, 2 h à 2 h en été). Ce calcul est comparé chaque jour à la valeur publiée ; au-delà de 0,1 °C d'écart, la valeur de l'IRM est retenue et l'écart signalé.
-- **Prévisions :** moyenne des 24 températures horaires de chaque modèle, jusqu'à 10 jours (7 pour ICON Global). Les ensembles sont la moyenne de 51 scénarios. La moitié du biais des 30 derniers jours est corrigée, jusqu'à 5 jours d'échéance.
+- **Prévisions :** moyenne des 24 températures horaires de chaque modèle, jusqu'à 10 jours (7 pour ICON Global). Les ensembles européens sont la moyenne de 51 scénarios, WeatherNext 2 de 64. La moitié du biais des 30 derniers jours est corrigée, jusqu'à 5 jours d'échéance.
 - **Fourchette :** erreurs passées des prévisions, mesurées d'avril à décembre 2026, puis variabilité naturelle d'Uccle au-delà de 10 jours. Elle est indicative.
 
 ## Fichiers
@@ -105,6 +109,6 @@ De 8 à 10 jours, la comparaison repose sur les prévisions archivées ici depui
 - `donnees/reperes.csv` : années les plus chaudes, pour comparaison
 - `images/uccle_annee_AAAA.png` : graphique de chaque année
 
-Sources : [IRM](https://opendata.meteo.be) (CC BY 4.0) ; CEPMMT et DWD via [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Police : Inter (licence OFL).
+Sources : [IRM](https://opendata.meteo.be) (CC BY 4.0) ; CEPMMT, DWD et Google (WeatherNext 2) via [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Police : Inter (licence OFL).
 
 Réalisation : @MeteoPedagogie <img src='logo/logo-meteo-pedagogie.png' alt='Logo Météo Pédagogie' height='28' align='absmiddle'>
