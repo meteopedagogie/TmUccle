@@ -1,11 +1,11 @@
 # Température moyenne à Uccle : janvier 2027
 
-Dernier relevé pris en compte : **2 janvier 2027 à 13 h**, heure belge (3,9 °C en moyenne sur l'heure écoulée).
+Dernier relevé pris en compte : **2 janvier 2027 à 14 h**, heure belge (4,3 °C en moyenne sur l'heure écoulée).
 
 | | Température moyenne |
 |---|---|
 | Mois jusqu'au 1er janvier (observé) | 3,71 °C |
-| Journée du 2 janvier, provisoire (12 h sur 24) | 2,5 °C |
+| Journée du 2 janvier, provisoire (13 h sur 24) | 2,6 °C |
 | Normale des mêmes jours (1er au 1er janvier) | 3,8 °C |
 | Normale du mois entier (1991-2020) | 3,7 °C |
 
@@ -44,7 +44,7 @@ Dernier relevé pris en compte : **2 janvier 2027 à 13 h**, heure belge (3,9 °
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | IA de Google (WeatherNext 2) | IA allemande (AICON) | Retenu |
 |---|---|---|---|---|---|---|---|---|
-| 2 janvier | 3,0 | 2,6 | 3,2 | 3,0 | 2,7 | 2,7 | 3,1 | **2,9** |
+| 2 janvier | 3,0 | 2,6 | 3,1 | 3,0 | 2,7 | 2,7 | 3,1 | **2,9** |
 | 3 janvier | 1,9 | 1,6 | 2,4 | 2,3 | 1,6 | 1,8 | 2,3 | **2,0** |
 | 4 janvier | 1,7 | 0,7 | 2,5 | 2,0 | 1,2 | 1,8 | 1,3 | **1,6** |
 | 5 janvier | 2,1 | 1,9 | 2,1 | 2,3 | 2,0 | 2,4 | 2,7 | **2,2** |
