@@ -1,11 +1,11 @@
 # Température moyenne à Uccle : janvier 2027
 
-Dernier relevé pris en compte : **2 janvier 2027 à 9 h**, heure belge (2,1 °C en moyenne sur l'heure écoulée).
+Dernier relevé pris en compte : **2 janvier 2027 à 10 h**, heure belge (2,1 °C en moyenne sur l'heure écoulée).
 
 | | Température moyenne |
 |---|---|
 | Mois jusqu'au 1er janvier (observé) | 3,71 °C |
-| Journée du 2 janvier, provisoire (8 h sur 24) | 2,2 °C |
+| Journée du 2 janvier, provisoire (9 h sur 24) | 2,2 °C |
 | Normale des mêmes jours (1er au 1er janvier) | 3,8 °C |
 | Normale du mois entier (1991-2020) | 3,7 °C |
 
@@ -45,11 +45,11 @@ Dernier relevé pris en compte : **2 janvier 2027 à 9 h**, heure belge (2,1 °C
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | IA de Google (WeatherNext 2) | IA allemande (AICON) | Retenu |
 |---|---|---|---|---|---|---|---|---|
 | 2 janvier | 3,1 | 2,8 | 3,1 | 3,0 | 2,7 | 2,8 | 3,0 | **2,9** |
-| 3 janvier | 2,0 | 1,5 | 2,5 | 2,2 | 1,6 | 1,9 | 2,7 | **2,1** |
-| 4 janvier | 1,8 | 1,5 | 2,2 | 1,9 | 1,2 | 1,6 | 2,5 | **1,9** |
+| 3 janvier | 2,0 | 1,5 | 2,4 | 2,2 | 1,6 | 1,9 | 2,6 | **2,1** |
+| 4 janvier | 1,8 | 1,5 | 2,1 | 1,9 | 1,2 | 1,6 | 2,5 | **1,9** |
 | 5 janvier | 2,0 | 1,8 | 1,9 | 2,2 | 2,0 | 2,6 | 3,3 | **2,3** |
 | 6 janvier | 7,3 | 9,4 | 6,5 | 7,5 | 8,1 | 7,3 | 8,4 | **7,6** |
-| 7 janvier | 10,8 | 7,2 | 9,6 | 10,2 | 8,4 | 8,2 | 10,8 | **8,9** |
+| 7 janvier | 10,7 | 7,1 | 9,6 | 10,2 | 8,4 | 8,2 | 10,8 | **8,9** |
 | 8 janvier | 5,5 | 1,8 | – | 7,9 | 4,6 | 5,6 | 10,1 | **5,1** |
 | 9 janvier | 3,7 | 1,2 | – | 5,8 | 3,2 | 4,8 | – | **3,7** |
 | 10 janvier | 2,5 | 1,9 | – | 5,5 | 4,1 | 5,9 | – | **4,0** |
@@ -58,19 +58,19 @@ Dernier relevé pris en compte : **2 janvier 2027 à 9 h**, heure belge (2,1 °C
 
 La journée en cours mélange les heures déjà observées et les heures prévues. Valeur retenue : jusqu'à 5 jours, moyenne des modèles AIFS, IFS, ICON Global et WeatherNext 2 ; à 6 et 7 jours, les ensembles européens s'y ajoutent ; de 8 à 10 jours, la même moyenne sans ICON Global. L'IA allemande AICON, à l'essai, s'ajoute aux échéances où elle est utile (voir plus bas).
 
-## Quel modèle est le meilleur ? Décembre 2026
+## Quel modèle est le meilleur ? Janvier 2027
 
-Erreur moyenne sur la température moyenne quotidienne, prévisions brutes, 31 jours. En gras, le meilleur.
+Erreur moyenne sur la température moyenne quotidienne, prévisions brutes, 1 jour. En gras, le meilleur.
 
 | Prévision faite | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | IA de Google (WeatherNext 2) | IA allemande (AICON) | Projection retenue |
 |---|---|---|---|---|---|---|---|---|
-| 1 jour avant | 0,51 °C | 0,69 °C | 0,61 °C | 0,40 °C | 0,66 °C | **0,39 °C** | 0,46 °C | 0,43 °C |
-| 2 jours avant | 0,66 °C | 0,84 °C | 0,75 °C | 0,54 °C | 0,85 °C | **0,42 °C** | 0,77 °C | 0,54 °C |
-| 3 jours avant | 0,70 °C | 0,92 °C | 0,95 °C | 0,64 °C | 0,94 °C | **0,53 °C** | 0,97 °C | 0,63 °C |
-| 4 jours avant | 0,82 °C | 1,11 °C | 1,04 °C | 0,79 °C | 1,11 °C | **0,73 °C** | 0,98 °C | 0,82 °C |
-| 5 jours avant | 1,03 °C | 1,45 °C | 1,45 °C | 1,17 °C | 1,43 °C | **0,91 °C** | 1,47 °C | 1,10 °C |
-| 6 jours avant | **1,22 °C** | 1,94 °C | 1,80 °C | 1,52 °C | 1,75 °C | 1,33 °C | 1,98 °C | 1,41 °C |
-| 7 jours avant | 1,78 °C | 2,40 °C | – | 1,85 °C | 2,38 °C | **1,77 °C** | – | 1,95 °C |
+| 1 jour avant | 0,18 °C | 0,84 °C | 0,21 °C | 0,37 °C | 0,83 °C | 0,19 °C | 0,64 °C | **0,00 °C** |
+| 2 jours avant | 0,62 °C | 0,65 °C | 0,58 °C | 0,32 °C | 0,74 °C | **0,28 °C** | 0,79 °C | 0,32 °C |
+| 3 jours avant | 1,27 °C | 0,80 °C | **0,36 °C** | 0,69 °C | 0,84 °C | 0,51 °C | 1,52 °C | 0,57 °C |
+| 4 jours avant | 0,87 °C | 1,26 °C | 0,25 °C | 0,88 °C | 0,44 °C | **0,03 °C** | 0,65 °C | **0,03 °C** |
+| 5 jours avant | 0,75 °C | 0,69 °C | 0,15 °C | 0,37 °C | 0,68 °C | 0,33 °C | **0,07 °C** | 0,10 °C |
+| 6 jours avant | 0,71 °C | 0,89 °C | 1,14 °C | 0,19 °C | 1,03 °C | 0,17 °C | 0,56 °C | **0,05 °C** |
+| 7 jours avant | **0,12 °C** | 1,43 °C | – | 0,37 °C | 1,12 °C | 0,54 °C | – | 0,30 °C |
 
 ## L'IA allemande (AICON) à l'essai
 
@@ -78,12 +78,12 @@ Erreur de notre prévision sans elle, puis avec elle, sur les 60 derniers jours 
 
 | Prévision faite | Sans AICON | Avec AICON | Jours | Décision |
 |---|---|---|---|---|
-| 1 jour avant | 0,44 °C | 0,43 °C | 55 | **utilisée** |
-| 2 jours avant | 0,54 °C | 0,54 °C | 53 | **utilisée** |
-| 3 jours avant | 0,66 °C | 0,67 °C | 51 | **utilisée** |
-| 4 jours avant | 0,69 °C | 0,72 °C | 49 | écartée pour l'instant |
-| 5 jours avant | 1,11 °C | 1,22 °C | 47 | écartée pour l'instant |
-| 6 jours avant | 1,57 °C | 1,63 °C | 60 | écartée pour l'instant |
+| 1 jour avant | 0,44 °C | 0,42 °C | 56 | **utilisée** |
+| 2 jours avant | 0,54 °C | 0,54 °C | 54 | **utilisée** |
+| 3 jours avant | 0,66 °C | 0,67 °C | 52 | **utilisée** |
+| 4 jours avant | 0,69 °C | 0,71 °C | 50 | écartée pour l'instant |
+| 5 jours avant | 1,09 °C | 1,20 °C | 48 | écartée pour l'instant |
+| 6 jours avant | 1,56 °C | 1,61 °C | 60 | écartée pour l'instant |
 
 La décision est revue chaque jour : à chaque échéance, AICON sort de la prévision si elle la dégrade de plus de 0,02 °C, et y revient dès qu'elle l'améliore.
 
@@ -93,13 +93,13 @@ Les mêmes modèles européens (IFS et AIFS) sous deux formes : une prévision u
 
 | | Déterministes européens | Ensembles européens |
 |---|---|---|
-| Erreur 1 jour avant | 0,52 °C | **0,48 °C** |
-| Erreur 2 jours avant | 0,66 °C | **0,60 °C** |
-| Erreur 3 jours avant | **0,69 °C** | 0,72 °C |
-| Erreur 4 jours avant | **0,82 °C** | 0,93 °C |
-| Erreur 5 jours avant | **1,15 °C** | 1,26 °C |
-| Erreur 6 jours avant | **1,46 °C** | 1,59 °C |
-| Erreur 7 jours avant | **1,95 °C** | 2,11 °C |
+| Erreur 1 jour avant | **0,33 °C** | 0,60 °C |
+| Erreur 2 jours avant | **0,01 °C** | 0,21 °C |
+| Erreur 3 jours avant | 0,23 °C | **0,07 °C** |
+| Erreur 4 jours avant | **0,20 °C** | 0,22 °C |
+| Erreur 5 jours avant | **0,03 °C** | 0,16 °C |
+| Erreur 6 jours avant | **0,09 °C** | 0,42 °C |
+| Erreur 7 jours avant | 0,65 °C | **0,38 °C** |
 
 De 8 à 10 jours, la comparaison repose sur les prévisions archivées ici depuis le 27 décembre 2026 : premiers résultats à partir du 5 janvier 2027.
 
